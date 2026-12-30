@@ -2,11 +2,8 @@
 args <- commandArgs(trailingOnly=TRUE)
 script <- grep("^--file=",commandArgs(),value=TRUE)
 root <- dirname(normalizePath(sub("^--file=","",script[1])))
-groups <- list(core=character(), data=c("readr","dplyr","tidyr","ggplot2"),
- math=c("Matrix","numDeriv"), statistics=c("car","nlme","lmtest","broom","mvtnorm"),
- bayesian=c("MCMCpack","coda","bayesplot","loo","mvtnorm"),
- econometrics=c("sandwich","plm","fixest","lmtest","broom"),
- forecasting=c("WDI","urca","forecast","vars"), build="jsonlite")
+source(file.path(root, "tools", "package_groups.R"))
+groups <- course_package_groups()
 idx <- match("--group",args)
 group <- if(!is.na(idx) && idx < length(args)) args[idx+1L] else "core"
 if(!group %in% c(names(groups),"all")) stop("Unknown group; choose core/data/math/statistics/bayesian/econometrics/forecasting/build/all")

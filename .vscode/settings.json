@@ -1,0 +1,11 @@
+{
+  "r.sessionWatcher": true,
+  "r.lsp.enabled": true,
+  "r.plot.backend": "standard",
+  "r.interactive.executionTarget": "terminal",
+  "r.alwaysUseActiveTerminal": false,
+  "r.rterm.option": ["--no-save", "--no-restore"],
+  "r.source.encoding": "UTF-8",
+  "r.source.echo": true,
+  "terminal.integrated.cwd": "${workspaceFolder}"
+}
