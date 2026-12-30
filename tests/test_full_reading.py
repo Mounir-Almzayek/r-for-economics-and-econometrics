@@ -68,7 +68,7 @@ with sync_playwright() as p:
               const evidence=[...root.querySelectorAll(".readEvidence")];
               for(const e of evidence)e.open=true;
               const images=evidence.flatMap(e=>[...e.querySelectorAll("img")]);
-              await Promise.all(images.map(i=>i.decode()));
+              await Promise.all(images.map(i=>{i.loading="eager";return i.decode()}));
               return {rows, output:evidence.map(e=>e.querySelector("pre").textContent),
                 charts:images.length, bidi:[...root.querySelectorAll(".readBody bdi")].map(e=>e.textContent)};
             }""")
