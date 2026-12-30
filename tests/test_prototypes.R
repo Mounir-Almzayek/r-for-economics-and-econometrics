@@ -1,0 +1,5 @@
+source("02-0.2-variables-types-and-operators/lesson.R", local=TRUE)
+stopifnot(profit == 350)
+source("38-5.1-supply-demand-equilibrium/lesson.R", local=TRUE)
+stopifnot(abs(equilibrium$root - 20)<1e-8, abs(qd(equilibrium$root)-60)<1e-8, inherits(try(uniroot(function(p) qd(p)-qs(p),c(0,5)),silent=TRUE),"try-error"))
+cat("PASS prototype mathematical assertions\n")

@@ -1,0 +1,988 @@
+{
+  "0.1": {
+    "title": "بيئة R والمشاريع والبكجات",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف بعرف من وين جاي التابع؟",
+        "explanation": "R فيه توابع مدمجة، وكتابة اسم البكج قبل التابع بتحدد مصدره بدون ما نحمّل المكتبة كاملة."
+      },
+      {
+        "scene": 2,
+        "question": "كيف أطلب المساعدة؟",
+        "explanation": "help() بيفتح توثيق التابع، وأسماء الوسائط بتبين طريقة الاستعمال. تثبيت الحزمة مرة واحدة، وlibrary لتحميلها في الجلسة."
+      }
+    ],
+    "application": "فتح مشروع اقتصادي ومعرفة مصدر كل تابع",
+    "check": "التفريق بين install.packages() وlibrary() وpkg::؛ عدم تثبيت أي بكج أثناء الدرس"
+  },
+  "0.2": {
+    "title": "المتغيرات والأنواع والعمليات",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كم ربح المتجر؟",
+        "explanation": "المتغير اسم لقيمة. الكمية × السعر تعطينا الإيراد، ومنه نطرح التكلفة."
+      },
+      {
+        "scene": 2,
+        "question": "شو نوع كل قيمة؟",
+        "explanation": "integer وnumeric حسابيين؛ النص ليس رقماً، وlogical يمثل شرطاً. المقارنة بترجع TRUE أو FALSE."
+      }
+    ],
+    "application": "حساب إيرادات متجر وتكلفته وربحه",
+    "check": "100×12−850 = 350"
+  },
+  "0.3": {
+    "title": "المتجهات والفهرسة وNA",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نختار أسعار أشهر محددة؟",
+        "explanation": "R يبدأ الفهرسة من 1. المتجه بيجمع قيم من نفس النوع ويمكن اختيار عناصره أو تصفيتها."
+      },
+      {
+        "scene": 2,
+        "question": "إذا سعر شهر مفقود، شو منعمل؟",
+        "explanation": "NA تعني غير معروف. لا نستبدلها بصفر. نصرّح بالعدد المفقود، ونستخدم na.rm فقط عندما يكون منطقي."
+      }
+    ],
+    "application": "أسعار 6 أشهر ومؤشرات مفقودة",
+    "check": "لا يعامل NA كصفر؛ الفهرسة تبدأ من 1"
+  },
+  "0.4": {
+    "title": "Lists وfactors وdata frames",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف منمثل بيانات أكثر من منطقة؟",
+        "explanation": "data.frame جدول بصفوف، وكل عمود عنده نوع مناسب. factor للفئات، مو للأرقام الحسابية."
+      },
+      {
+        "scene": 2,
+        "question": "كيف منستخرج قيم منطقة محددة؟",
+        "explanation": "$ بيحدد عمود، و[] بتحدد صفوف وأعمدة. list بتجمع عناصر قد تختلف أنواعها."
+      }
+    ],
+    "application": "جدول أسعار مناطق وأشهر",
+    "check": "كل عمود بطول صحيح؛ factor لا يتحول إلى سعر رقمي خاطئ"
+  },
+  "0.5": {
+    "title": "الشروط والحلقات والـvectorization",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نصنف التضخم؟",
+        "explanation": "if بيفحص شرط واحد، وfor تكرر على عناصر؛ ifelse بتطبق الشرط على متجه كامل."
+      },
+      {
+        "scene": 2,
+        "question": "ليش الـvectorization أبسط هون؟",
+        "explanation": "النتيجة نفسها، لكن التعبير أقصر. الكود الواضح أهم من استخدام حلقة بكل مكان."
+      }
+    ],
+    "application": "تصنيف التضخم وحساب تغير الأسعار",
+    "check": "الحل الحلقي والـvectorized يعيدان نفس التصنيف"
+  },
+  "0.6": {
+    "title": "التوابع، الوسائط، scope وseed",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نحسب معدل النمو بدون تكرار الكود؟",
+        "explanation": "هاي دالة اقتصادية بسيطة، مو إعادة بناء خوارزمية. نوضح المدخلات والقسمة على صفر قبل الحساب."
+      },
+      {
+        "scene": 2,
+        "question": "شو معنى seed؟",
+        "explanation": "بيخلّي المثال العشوائي قابل للتكرار. المتغير داخل التابع محلي ما بيغيّر متغير خارجه."
+      }
+    ],
+    "application": "تابع صغير لحساب النمو النسبي (ليس إعادة بناء خوارزمية)",
+    "check": "الزيادة من 100 إلى 110 هي 10%؛ المقام صفر، NA، والمدخل غير العددي يُعامل صراحة؛ seed ثابت"
+  },
+  "0.7": {
+    "title": "قراءة وتنظيف البيانات",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف منقرأ CSV بدون ما نخرب أنواع البيانات؟",
+        "explanation": "المثال نص CSV تعليمي، readr يحدد أنواع الأعمدة، ويفحص أخطاء التحويل. الخانة الفارغة مفقودة."
+      },
+      {
+        "scene": 2,
+        "question": "كم قيمة بقيت بعد التنظيف؟",
+        "explanation": "حذف NA هون قرار تعليمي واضح لتحليل القيم المشاهدة فقط، مو تعويض القيمة المفقودة."
+      }
+    ],
+    "application": "CSV مؤشرات: أنواع تواريخ ووحدات وقيم مفقودة",
+    "check": "count الصفوف قبل/بعد، readr::problems()، وحدات وتردد واضحان؛ لا إسقاط NA صامت"
+  },
+  "0.8": {
+    "title": "تصفية وتجميع وربط البيانات",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نربط GDP والتضخم؟",
+        "explanation": "المفتاح بلد وسنة، وكل سجل مفروض فريد. الربط غير المنضبط ممكن يضاعف الصفوف."
+      },
+      {
+        "scene": 2,
+        "question": "شو متوسط المؤشرات لكل بلد؟",
+        "explanation": "group_by يحدد المجموعة وsummarise يلخصها. وما منخلط GDP وCPI كأنهم نفس الوحدة."
+      }
+    ],
+    "application": "ربط مؤشرات البلدان على المفتاح بلد/سنة",
+    "check": "كشف تكرار المفتاح وفشل many-to-many غير المقصود"
+  },
+  "0.9": {
+    "title": "رسوم وإحصاء وصفي",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "شو اتجاه مؤشر الأسعار؟",
+        "explanation": "ggplot بيربط المتغيرات بالمحاور. x سنة وy مؤشر؛ خط صاعد يعني زيادة المستوى مو بالضرورة زيادة معدل التضخم."
+      },
+      {
+        "scene": 2,
+        "question": "كيف منلخص القيم؟",
+        "explanation": "الوسيط والـquantiles يوضحوا مركز وانتشار البيانات. الرسم لحاله ما بيكفي."
+      }
+    ],
+    "application": "سلاسل أسعار ودخل وتوزيع",
+    "check": "محاور ووحدات صحيحة ونتائج summary حقيقية"
+  },
+  "1.1": {
+    "title": "Scalars, vectors, matrices",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نمثل كميات القطاعات عبر الفترات؟",
+        "explanation": "scalar قيمة واحدة، vector عدة قيم، matrix صفوف وأعمدة. byrow يحدد ترتيب تعبئة البيانات."
+      },
+      {
+        "scene": 2,
+        "question": "شو بنستفيد من الصفوف والأعمدة؟",
+        "explanation": "الصف قطاع والعمود فترة، وتجميع الصفوف يعطي إجمالي القطاع."
+      }
+    ],
+    "application": "جدول كميات قطاعات وفترات",
+    "check": "matrix(1:6,2,3,byrow=TRUE) أبعاد 2×3"
+  },
+  "1.2": {
+    "title": "عمليات المصفوفات",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف منجمع مصفوفتين ومتى منضرب عنصر بعنصر؟",
+        "explanation": "الجمع والـHadamard يتطلبان أبعاداً متوافقة؛ حاصل الضرب العنصري غير الضرب المصفوفي."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نحسب الإيرادات من كميات وأسعار؟",
+        "explanation": "ضرب مصفوفة كميات بكل سعر مناسب يجمع الإيراد في كل صف."
+      }
+    ],
+    "application": "مصفوفة كميات × أسعار لإجمالي القيمة",
+    "check": "تطابق العمليات الأربع القديمة (الجمع، Hadamard، ضرب مصفوفات، transpose)؛ أبعاد متوافقة"
+  },
+  "1.3": {
+    "title": "أنظمة المعادلات الخطية",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نحل نظام سوقين مرتبطين؟",
+        "explanation": "solve(A,b) يحل Ax=b مباشرة. ما منكتب الحذف الغاوسي أو نحسب المقلوب بلا حاجة."
+      },
+      {
+        "scene": 2,
+        "question": "شو بيصير إذا المعادلة مكررة؟",
+        "explanation": "المصفوفة غير القابلة للعكس ما عندها حل وحيد؛ rcond مؤشر لمدى قربها من التفرد."
+      }
+    ],
+    "application": "حل عرض وطلب خطيين كسطرين",
+    "check": "A %*% x ≈ b؛ كشف singular وnear-singular باستخدام rcond()؛ الفرق بين solve() وleast squares"
+  },
+  "1.4": {
+    "title": "فضاءات وشبه فضاءات واستقلال ورتبة",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "إذا مؤشرين يحملوا نفس المعلومات، كم بعد عندنا؟",
+        "explanation": "العمود الثالث مجموع الأول والثاني. الرتبة عدد أعمدة مستقلة عددياً، مو عدد الأعمدة فقط."
+      },
+      {
+        "scene": 2,
+        "question": "ليش مهم نحدد التابع المناسب؟",
+        "explanation": "qr مع LAPACK=TRUE لا يهدف إلى كشف نقصان الرتبة. singular values تساعد نرى الاعتماد."
+      }
+    ],
+    "application": "مؤشرات اقتصادية تعيد التعبير عن نفس المعلومة",
+    "check": "متغير مكرر يخفض الرتبة؛ توضيح الرتبة العددية والتسامح؛ LAPACK=TRUE لا يكتشف rank deficiency"
+  },
+  "1.5": {
+    "title": "الأساس والبعد والتحويلات الخطية",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نحصل على أساس للفضاء؟",
+        "explanation": "نأخذ أعمدة Q الموافقة للرتبة فقط؛ هذه متعامدة وتولد الفضاء نفسه."
+      },
+      {
+        "scene": 2,
+        "question": "كيف يحول نموذج المدخلات إلى مخرجات؟",
+        "explanation": "مصفوفة تحول متجه الكميات إلى متجه مخرجات بقواعد خطية محددة."
+      }
+    ],
+    "application": "تحويل متجه كميات إلى متجه إيرادات قطاعية",
+    "check": "اختيار أول rank أعمدة Q فقط كأساس؛ التحقق من reconstruction مع pivot ومن نفس الفضاء"
+  },
+  "1.6": {
+    "title": "المحدد والمقلوب",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "هل يمكن عكس نظام اقتصادي خطي؟",
+        "explanation": "المحدد غير صفري في المثال يعني قابلية العكس؛ solve(A) يعطي معكوس المصفوفة."
+      },
+      {
+        "scene": 2,
+        "question": "ماذا لو كان النظام غير قابل للعكس؟",
+        "explanation": "det صفر في مثال مفرد؛ لا نحاول تفسير inverse غير موجود. حل نظام المعادلات يفضل solve(A,b)."
+      }
+    ],
+    "application": "قابلية عكس نظام سوقين",
+    "check": "A %*% solve(A) ≈ I؛ لا inverse لحل المعادلة دون ضرورة"
+  },
+  "1.7": {
+    "title": "الرتبة والتعامد",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "شو معنى التعامد بين متجهين؟",
+        "explanation": "crossprod بيحسب الجداء الداخلي. إذا الجداء صفر والمتجهان غير صفريين فهما متعامدان."
+      },
+      {
+        "scene": 2,
+        "question": "ليش مصفوفة الدوران متعامدة؟",
+        "explanation": "أعمدة مصفوفة الدوران متجهات وحدة متعامدة، لذلك Q^T Q=I."
+      }
+    ],
+    "application": "تمييز عوامل اقتصادية متعامدة",
+    "check": "crossprod(v1,v2)=0 لغير صفريين؛ Q^T Q≈I للدوران؛ تمييز basis من rank"
+  },
+  "1.8": {
+    "title": "الجداء الداخلي والإسقاط العمودي",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نقيس الزاوية بين متجهين؟",
+        "explanation": "الجداء الداخلي مقسوم على حاصل ضرب الطولين يعطي cos الزاوية. الصفر لا يملك زاوية محددة."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نلاقي أقرب متجه بفضاء الأعمدة؟",
+        "explanation": "qr.fitted يعطي الإسقاط وqr.resid الباقي المتعامد. نتجنب حساب inverse صراحة."
+      }
+    ],
+    "application": "إسقاط استهلاك على فضاء الدخل والأسعار",
+    "check": "الجداء 32، النورم sqrt(14)، الزاوية ≈12.93°؛ رفض زاوية متجه صفري؛ A^T r≈0، P²≈P للمثالين"
+  },
+  "1.9": {
+    "title": "القيم الذاتية والمتجهات والقطرية",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "شو الاتجاه يلي بيبقى نفسه بعد التحويل؟",
+        "explanation": "eigen بيرجع λ وv بحيث A v=λ v. المصفوفة المتماثلة تستعمل symmetric=TRUE."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نعيد بناء المصفوفة؟",
+        "explanation": "بما أن المتجهات الذاتية متعامدة في المثال، VΛV^T يعيد A. لا نعيد تنفيذ QR algorithm؛ نفهم كيف نستخدم eigen."
+      }
+    ],
+    "application": "استقرار نموذج انتقال بين قطاعين",
+    "check": "شرح صلة QR algorithm بـeigen دون إعادة بناء الخوارزمية؛ Av≈λv، A≈VΛV⁻¹ عند قابلية القطرية"
+  },
+  "1.10": {
+    "title": "المصفوفات موجبة التعريف",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "متى تكون covariance مناسبة للتحليل؟",
+        "explanation": "مصفوفة متماثلة موجبة التعريف لها قيم ذاتية موجبة. chol يعطي عامل مثلثي."
+      },
+      {
+        "scene": 2,
+        "question": "هل كل مصفوفة متماثلة موجبة؟",
+        "explanation": "لا. المثال الثاني يمتلك قيمة سالبة وchol يفشل؛ لا نعتبر التماثل وحده كافياً."
+      }
+    ],
+    "application": "مصفوفة تباين لمحفظة ونفقات",
+    "check": "التماثل أولاً؛ قيم ذاتية موجبة؛ chol يفشل للمثال غير PD؛ لا نفترض أن أي covariance موجب قطعاً"
+  },
+  "1.11": {
+    "title": "Cholesky, LU, QR, SVD",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نحلل المصفوفة لقطع أبسط؟",
+        "explanation": "QR وLU تستخدم بالحسابات الخطية؛ Cholesky للموجب التعريف. نراعي permutation في LU."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نختصر المعلومة باستخدام SVD؟",
+        "explanation": "singular values تمثل امتداد المصفوفة؛ نتحقق من إعادة تركيبها لا إشارة كل متجه (الإشارة غير فريدة)."
+      }
+    ],
+    "application": "حل وتلخيص مصفوفة مؤشرات",
+    "check": "إعادة البناء مع permutation من factorization الحقيقي؛ SVD signs غير فريدة؛ لا مقارنة اتجاه singular vector حرفياً"
+  },
+  "1.12": {
+    "title": "معايير المصفوفات وحساب المشتقات",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نقيس حجم مصفوفة اقتصادياً؟",
+        "explanation": "المعايير تختلف: Frobenius لجميع العناصر، spectral أكبر تمدد، 1 أعمدة و∞ صفوف."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نقيس حساسية تكلفة؟",
+        "explanation": "grad وhessian جاهزان للمشتقات العددية. نتحقق بتدرج تحليلي بسيط لدالة تربيعية."
+      }
+    ],
+    "application": "حساسية دالة التكلفة والتقريب المحلي",
+    "check": "Frobenius وspectral و1 و∞؛ تدرج x^T A x يساوي (A+A^T)x؛ تسامح عددي"
+  },
+  "1.13": {
+    "title": "Kronecker وHadamard",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "شو الفرق بين Kronecker وHadamard؟",
+        "explanation": "Hadamard يضرب كل عنصر بنظيره. Kronecker يوسع كل عنصر إلى كتلة مصفوفة."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نكرر مصفوفة قطاعات على فترتين؟",
+        "explanation": "Kronecker مع مصفوفة وحدة يصنع block diagonal. كل فترة لها كتلتها المستقلة."
+      }
+    ],
+    "application": "توسيع مصفوفة القطاعات عبر السنوات",
+    "check": "الأبعاد والضرب العنصري صحيحان"
+  },
+  "2.0": {
+    "title": "التوزيعات والتوابع الإحصائية",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نستخدم التوزيع الطبيعي وStudent-t؟",
+        "explanation": "d كثافة، p احتمال تراكمي، q قيمة حدية، r يولد عينة. F يستخدم بالاختبارات، lower.tail=FALSE للطرف الأعلى."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نفرق sample quantile عن theoretical quantile؟",
+        "explanation": "quantile(type=7) يلخص عينة. qbeta/ qgamma قيمة من توزيع نظري، وlog density مفيدة بالحساب العددي."
+      }
+    ],
+    "application": "عدم يقين النمو والطلب",
+    "check": "تغطية كل التوابع الـ15 الأصلية؛ inverse CDF بعيداً عن الأطراف؛ F upper tail بلا 1-pf؛ التمييز بين sample quantile وtheoretical quantile"
+  },
+  "2.1": {
+    "title": "الانحدار المتعدد OLS وMLE الغاوسي",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نقدر علاقة الطلب بالسعر والدخل؟",
+        "explanation": "lm يستخدم OLS. المعامل السالب للسعر يصف العلاقة المقدرة مع تثبيت الدخل؛ ليس إثبات سببية."
+      },
+      {
+        "scene": 2,
+        "question": "ليش تقدير تباين الخطأ مختلف بين OLS وMLE؟",
+        "explanation": "RSS/n هو تقدير Gaussian MLE، وRSS/(n-k) تقدير غير متحيز للاستدلال تحت الافتراضات."
+      }
+    ],
+    "application": "محددات الطلب مع السعر والدخل",
+    "check": "مقارنة مع lm.fit؛ التفريق RSS/n وRSS/(n-k)"
+  },
+  "2.2": {
+    "title": "الاستدلال ومجالات الثقة والاختبارات",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "هل معامل السعر مختلف عن الصفر؟",
+        "explanation": "summary يعرض معامل وتابع t وp. مجال الثقة يبين عدم اليقين تحت افتراضات النموذج، لا احتمال صحة الفرضية."
+      },
+      {
+        "scene": 2,
+        "question": "شو الاختبار الكلي وتحليل ANOVA؟",
+        "explanation": "F يختبر النموذج مقارنة بالمقطع فقط. ANOVA التتابعي يحسب الإضافة حسب ترتيب المتغيرات."
+      }
+    ],
+    "application": "هل أثر السعر مختلف عن الصفر؟",
+    "check": "overall F-test وsequential Type-I ANOVA تتغير بإعادة ترتيب المتغيرات؛ تفسير CI وp دون افتراض احتمال صحة H0"
+  },
+  "2.3": {
+    "title": "VIF والبواقي والتباين",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "ليش معاملين متشابهين يسببوا مشكلة؟",
+        "explanation": "VIF يقيس تضخم التباين بسبب ارتباط المتنبئات، ولا يعني أن النموذج كله سيئ."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نشوف التباين غير الثابت؟",
+        "explanation": "رسم البواقي مقابل fitted واختبار Breusch-Pagan يساعدوا بالتشخيص؛ الاختبار وحده ليس حكماً نهائياً."
+      }
+    ],
+    "application": "تشخيص نموذج الاستهلاك",
+    "check": "الرسوم تربط بأخطاء افتراضات النموذج"
+  },
+  "2.4": {
+    "title": "AIC, BIC واختيار النموذج",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "هل زيادة المتغيرات مفيدة دائماً؟",
+        "explanation": "AIC وBIC يوازنان الملاءمة مع العقوبة؛ لازم النماذج تشترك بالمشاهدات ونوع الاستجابة."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نعرف إذا الاختيار عم يعمم؟",
+        "explanation": "قياس RMSE على holdout لم يدخل بالاختيار. extractAIC وAIC قد يختلفان بثابت، لا نخلط القيم المطلقة."
+      }
+    ],
+    "application": "مقارنة نماذج الطلب",
+    "check": "المقارنة على نفس observations؛ AIC(lm) وextractAIC قد يختلفان بثابت؛ لا خلط selection/test أو تفسير post-selection p كأنها مسبقة"
+  },
+  "2.5a": {
+    "title": "WLS",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "ليش ما كل ملاحظة إلها نفس الوزن؟",
+        "explanation": "إذا الخطأ بيزيد مع حجم المتجر، منقلل وزن المشاهدات الأقل دقة عندما نعرف نموذج التباين."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نتحقق من نفس الحل؟",
+        "explanation": "lm.wfit ينفذ الملاءمة الموزونة باستخدام نفس النموذج؛ الوزن ليس نسبة تكرار تلقائياً."
+      }
+    ],
+    "application": "خطأ متزايد مع حجم المتجر",
+    "check": "الأوزان موجبة ومقلوب التباين عندما تكون معلومة؛ لا خلطها مع تكرار الملاحظات"
+  },
+  "2.5b": {
+    "title": "GLS",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "شو المشكلة إذا البواقي مرتبطة بالوقت؟",
+        "explanation": "GLS يراعي covariance أخطاء مرتبطة، مثلاً AR(1). ترتيب الزمن أساسي."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نشخص الارتباط؟",
+        "explanation": "ACF تعرض الارتباط بحسب lag. نقارن بواقي OLS مع normalized GLS؛ GLS لا يضمن أن أي نموذج مناسب."
+      }
+    ],
+    "application": "بواقي مرتبطة زمنياً",
+    "check": "ترتيب الوقت داخل المجموعة؛ معامل AR(1) قابل للتقدير؛ بيانات OLS وGLS نفسها؛ المقارنة بين fixed effects بـML لا REML"
+  },
+  "2.5c": {
+    "title": "GLM واللوجستي",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نتنبأ باحتمال شراء؟",
+        "explanation": "glm binomial يقدر log-odds، predict(type=response) يحولها لاحتمال بين صفر وواحد."
+      },
+      {
+        "scene": 2,
+        "question": "شو معنى المعامل؟",
+        "explanation": "معامل السعر على مقياس log-odds، وexp(coef) نسبة odds. التغير بالاحتمال يعتمد على السعر."
+      }
+    ],
+    "application": "احتمال شراء سلعة أو تعثر",
+    "check": "الاحتمال بين 0 و1؛ لا تفسر log-odds كنقطة مئوية"
+  },
+  "2.5d": {
+    "title": "Linear mixed-effects",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نميز اختلاف الفروع؟",
+        "explanation": "random intercept يسمح لكل فرع بمستوى خاص مع slope مشترك، وREML تقدير التباينات."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نرى الانحرافات عن المتوسط؟",
+        "explanation": "random effects توضح فروق المستويات المقدرة مع shrinkage. لا نقارن REML لنماذج fixed effects مختلفة."
+      }
+    ],
+    "application": "اختلاف مستويات الفروع/البلدان",
+    "check": "random intercept منفصل عن fixed effect؛ تفسير shrinkage؛ التحقق من convergence وعدم مقارنة REML بين fixed effects مختلفة"
+  },
+  "2.6": {
+    "title": "Bayesian linear regression: exact Normal–Inverse-Gamma",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "شو بيعمل الـprior بالمعلومة؟",
+        "explanation": "تحت prior الشرطي Normal–Inverse-Gamma، معاملات posterior لها Student-t بعد دمج التباين. هذا يختلف عن prior Normal مستقل عن σ²."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نتحقق باستخدام محاكاة من نفس الـposterior؟",
+        "explanation": "نسحب σ² من inverse-gamma وبعدها β شرطياً من multivariate normal. لا نخترع خوارزمية MCMC."
+      }
+    ],
+    "application": "تحديث التوقعات السابقة لنمو الطلب",
+    "check": "β|σ²~N(m₀,σ²V₀), σ²~IG(a₀,b₀)؛ mn/Vn/an/bn ومجالات Student-t وmean إذا an>1؛ تحقق analytic vs Monte Carlo تحت prior نفسه"
+  },
+  "3.1": {
+    "title": "Random vectors, covariance, Mahalanobis",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نقرأ الترابط بين مؤشرين؟",
+        "explanation": "cov تقيس التغاير، cor موحدة بلا وحدة. المتجهات المترابطة تظهر كشكل مائل."
+      },
+      {
+        "scene": 2,
+        "question": "شو المسافة مع مراعاة covariance؟",
+        "explanation": "mahalanobis تعيد D²، وليست D. تُصحح أثر المقياس والارتباط."
+      }
+    ],
+    "application": "مؤشرات دخل وتضخم وبطالة مترابطة",
+    "check": "mahalanobis() يعيد المسافة المربعة D²؛ covariance sample denominator n-1؛ كشف covariance singular"
+  },
+  "3.2": {
+    "title": "Wishart, Multinomial, Dirichlet",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نمثل عدم يقين covariance؟",
+        "explanation": "rWishart تولد مصفوفات، ومجموعها المتوسط النظري df×Sigma."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نمثل توزيع حصص الإنفاق؟",
+        "explanation": "Multinomial أعداد مجموعها n. Dirichlet حصص موجبة مجموعها واحد."
+      }
+    ],
+    "application": "توزيع حصص الإنفاق وعدم يقين التباين",
+    "check": "rWishart: E[W]=dfΣ؛ rmultinom: مجموع الأعمدة n؛ Dirichlet: مجموع الصفوف 1؛ تحقق orientation"
+  },
+  "4.1": {
+    "title": "Conjugate Beta–Binomial",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف يحدث احتمال الشراء بعد الأدلة؟",
+        "explanation": "Beta(a,b) prior، وبعد x نجاح من n تصبح Beta(a+x,b+n-x)."
+      },
+      {
+        "scene": 2,
+        "question": "شو تغير بشكل التوزيع؟",
+        "explanation": "منشوف prior وposterior على نفس المحور. مجال المصداقية Bayesian مش نفس تفسير confidence interval."
+      }
+    ],
+    "application": "احتمال الاستجابة لعرض ترويجي",
+    "check": "posterior Beta(a+x,b+n-x)"
+  },
+  "4.2": {
+    "title": "MCMC: Metropolis–Hastings وGibbs",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "هل MH يقرب posterior المعروف؟",
+        "explanation": "نعطي تابع log posterior للمحرك الجاهز، ولا نكتب accept/reject loop. نقارن النتيجة التحليلية لنفس الافتراضات."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نستخدم Gibbs بدل كتابة sampler؟",
+        "explanation": "MCMCregress مع intercept-only، prior طبيعي مستقل عن σ² وinverse gamma للخطأ. seed مختلف لكل سلسلة."
+      }
+    ],
+    "application": "تقدير توزيع تأثير السعر",
+    "check": "MH normal mean مقابل posterior analytic؛ Gibbs mean/unknown variance عبر intercept-only MCMCregress؛ seed صريح منفصل لكل chain؛ trace/ESS/R-hat وتشخيص convergence"
+  },
+  "4.3": {
+    "title": "Bayesian regression: PPC, WAIC, LOO",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نقيم نموذج Bayesian بعد التدريب؟",
+        "explanation": "نسحب yrep من كل posterior draw ونقارن البيانات المشاهدة مع المحاكاة. البواقي لا تكفي وحدها."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نستخدم WAIC وLOO بشكل صحيح؟",
+        "explanation": "log_lik تكون draws×observations، مع نفس البيانات لكل نموذج. LOO diagnostics مهمة؛ فرق صغير قد لا يعني تفوقاً."
+      }
+    ],
+    "application": "توزيع الطلب المتوقع ومقارنة نماذج",
+    "check": "prior β~N(b0,B0^-1) مستقل عن σ²؛ IG(c0/2,d0/2)؛ yrep/log_lik draw×observation؛ PPC mean/sd/max ليس p-value كلاسيكي؛ Pareto-k/WAIC warnings"
+  },
+  "5.1": {
+    "title": "العرض والطلب والتوازن",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "وين بيتساوى العرض والطلب؟",
+        "explanation": "السعر التوازني هو حل الفرق Qd−Qs=0. uniroot يبحث ضمن مجال يحصر الجذر؛ هذا نموذج خطي تعليمي."
+      },
+      {
+        "scene": 2,
+        "question": "إذا تغير السعر شو بيصير؟",
+        "explanation": "تحت التوازن الطلب أكبر من العرض، وفوقه العرض أكبر. السعر على المحور العمودي حسب الاصطلاح الاقتصادي."
+      }
+    ],
+    "application": "Qd=100−2P, Qs=20+2P",
+    "check": "P*=20, Q*=60؛ مجال [0,50]، bracket بلا sign change يرفض، الحد الاقتصادي للكمية غير السالبة"
+  },
+  "5.2": {
+    "title": "مرونة الطلب والعرض وفائض المستهلك والمنتج",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "إذا السعر زاد 1%، كم يتغير الطلب؟",
+        "explanation": "price elasticity = dQ/dP × P/Q، مو مجرد الميل. grad يحسب المشتقة عددياً."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نحسب فائض المستهلك والمنتج؟",
+        "explanation": "الفائض مساحة الفرق بين منحنى السعر والاستعداد للدفع أو الكلفة. integrate يحسب التكامل."
+      }
+    ],
+    "application": "تغير السعر وتأثيره على الكمية والرفاه",
+    "check": "وحدات المرونة صحيحة، الفائض مساحات بين المنحنيات"
+  },
+  "5.3": {
+    "title": "ضرائب ودعم وحدود سعرية",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف بتغير الضريبة السعر والكمية؟",
+        "explanation": "مع ضريبة على المنتج: Pc−Pp=t. العرض يعتمد سعر المنتج والطلب يعتمد سعر المستهلك."
+      },
+      {
+        "scene": 2,
+        "question": "شو بيصير مع الدعم أو السقف السعري؟",
+        "explanation": "سقف تحت التوازن يؤدي لنقص، فوقه غير مؤثر. الدعم مثال وتد سالب ويمكن زيادة كمية السوق."
+      }
+    ],
+    "application": "وتد ضريبي وانتقال العبء وفقدان الرفاه",
+    "check": "Pc−Pp=tax؛ مثال tax=10: Pc=25, Pp=15, Q=50, DWL=50 (نفس السوق الخطي)؛ سقف/أرضية سعرية تشمل binding/nonbinding ونقص/فائض"
+  },
+  "5.4": {
+    "title": "منفعة المستهلك والإنتاج والتكلفة",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف يختار المستهلك أفضل سلة ضمن ميزانية؟",
+        "explanation": "نعظم منفعة log(x)+log(y) ضمن 2x+4y≤40؛ constrOptim يصغر سالب المنفعة ويحتاج بداية داخل المجال."
+      },
+      {
+        "scene": 2,
+        "question": "كيف يختار المنتج كمية تقلل التكلفة؟",
+        "explanation": "optimize تابع جاهز لدالة أحادية، والمجال قرار اقتصادي. نتحقق من الحد مقابل الحل الداخلي."
+      }
+    ],
+    "application": "اختيار سلة مع قيد ميزانية وإنتاج بتكلفة دنيا",
+    "check": "constrOptim يبدأ strictly feasible؛ قيد ميزانية feasible، حدود عدم السلبية، corner solution عند تحقق شروطه"
+  },
+  "5.5": {
+    "title": "Leontief Input–Output والنمو الاقتصادي",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف تنتقل صدمة الطلب بين القطاعات؟",
+        "explanation": "Leontief: x=Ax+d. نتحقق أن spectral radius<1 لهذا النموذج المنتج ثم نحل (I−A)x=d."
+      },
+      {
+        "scene": 2,
+        "question": "ما أثر صدمة الطلب النهائي؟",
+        "explanation": "تزيد مدخلات الإنتاج المتبادلة. بالمقابل نمو GDP الحقيقي يختلف عن الاسمي إذا تغيرت الأسعار."
+      }
+    ],
+    "application": "صدمات الطلب على القطاعات وديناميكية رأس المال البسيطة",
+    "check": "تحقق spectral radius/feasibility؛ تفريق النمو الاسمي والحقيقي"
+  },
+  "6.1": {
+    "title": "نماذج اقتصادية log-linear وlog-log",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نفسر معامل نموذج log-log؟",
+        "explanation": "إذا log(Q) على log(P)، المعامل مرونة تقريبية/مستمرة. لازم القيم موجبة."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نعرض الأثر المقدر؟",
+        "explanation": "نسوي grid للسعر على دخل ثابت. exp للتنبؤ من log هو median تقريبي تحت النموذج اللوغاريتمي، لا mean تلقائياً."
+      }
+    ],
+    "application": "مرونة دخل وأسعار مقدرة",
+    "check": "قيم log موجبة وتفسير المعامل حسب الصيغة"
+  },
+  "6.2": {
+    "title": "Robust وHAC standard errors",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "شو الفرق بين معامل وstandard error؟",
+        "explanation": "OLS يبقى نفسه؛ robust covariance يغير عدم اليقين عندما يتغير التباين."
+      },
+      {
+        "scene": 2,
+        "question": "إذا في ارتباط زمني بالبواقي؟",
+        "explanation": "NeweyWest يعطي HAC covariance، لازم البيانات مرتبة زمنياً والـlag موثق."
+      }
+    ],
+    "application": "تباين غير ثابت وارتباط متسلسل",
+    "check": "HC لمشاهدات مستقلة بتباين غير ثابت؛ HAC عند dependence زمني مرتب؛ coef ثابت وVCOV يتغير؛ lag موثق"
+  },
+  "6.3": {
+    "title": "Dummy variables والتفاعلات",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف منمثل اختلاف المناطق؟",
+        "explanation": "factor يختار فئة مرجعية، وinteraction يسمح بتغير العلاقة حسب المنطقة."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نرسم الطلب لكل منطقة؟",
+        "explanation": "نحافظ على نفس مجموعة الأسعار ونغير المنطقة، ونفسر الاختلاف بين slope وintercept."
+      }
+    ],
+    "application": "اختلاف الطلب حسب البلد/الموسم",
+    "check": "reference group وتفسير التفاعل وعدم dummy trap"
+  },
+  "6.4": {
+    "title": "Panel data: fixed/random effects",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نحلل نفس البلدان عبر الزمن؟",
+        "explanation": "panel يتطلب مفتاح بلد/سنة فريد. within fixed effects يزيل اختلافات ثابتة غير مرصودة بين البلدان."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نقارن FE وRE؟",
+        "explanation": "Hausman يقارن عندما افتراضاته مناسبة، وما بيقرر السببية. هنا مثال اصطناعي بآثار بلد مترابطة مع x."
+      }
+    ],
+    "application": "بلدان وسنوات ومؤشرات اقتصادية",
+    "check": "المفتاح بلد/سنة فريد؛ تفسير within vs between"
+  },
+  "6.5": {
+    "title": "Endogeneity وIV/2SLS",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "ليش OLS ممكن يكون متحيز؟",
+        "explanation": "في بيانات اصطناعية confounder يؤثر على السعر والطلب. instrument مُولّد مستقلاً ويغير السعر، لكن exclusion افتراض تصميم."
+      },
+      {
+        "scene": 2,
+        "question": "هل instrument يحل كل المشاكل؟",
+        "explanation": "first stage يعالج relevance، لا يثبت exclusion. في المثال معروف true coefficient فقط لأنه اصطناعي."
+      }
+    ],
+    "application": "تقدير أثر السعر عند تزامن العرض والطلب",
+    "check": "relevance وexclusion (الأخير ليس مثبتاً باختبار واحد)؛ first-stage/weak-IV diagnostics؛ لا ادعاء السببية آلياً"
+  },
+  "6.6": {
+    "title": "Difference-in-Differences",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نقارن أثر سياسة بمجموعتين؟",
+        "explanation": "منقارن تغير المعالجة قبل/بعد مع تغير المجموعة الضابطة. هذا تصميم 2×2 اصطناعي مع parallel trends مفترضة."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نرى الفرق بصرياً؟",
+        "explanation": "ميل كل مجموعة قبل/بعد، الفرق بين الميلين هو DID. بنقطتين لا نقدر نختبر pre-trends؛ لا نعمم على staggered treatment."
+      }
+    ],
+    "application": "تغيير ضريبة/سياسة في مجموعتين",
+    "check": "مثال 2×2 ثم event-time إن كانت البيانات تسمح؛ pre-trends ليست إثبات parallel trends؛ لا TWFE بسيط مع staggered treatment غير متجانس"
+  },
+  "7.1": {
+    "title": "GDP وCPI والتضخم والبطالة وسعر الصرف",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نقرأ مؤشرات اقتصادية فعلية؟",
+        "explanation": "البيانات من World Development Indicators للفترة 1985–2023، لقطة ثابتة. GDP الحقيقي بالدولار الثابت لعام 2015، النمو والتضخم والبطالة نسب، CPI مؤشر، سعر الصرف LCU/USD. لا نجمعها بوحدة واحدة."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نميز CPI عن معدل التضخم؟",
+        "explanation": "نعرض Canada بقيم فعلية على محورين منفصلين. CPI مستوى، والتضخم معدل سنوي، ولا نستخدم بيانات سنوية لموسمية شهرية."
+      }
+    ],
+    "application": "تحليل بيانات رسمية سنوية",
+    "check": "GDP الحقيقي/نموه، CPI level/Inflation rate، البطالة وتعريف العملة؛ السلاسل السنوية من WDI غير مناسبة لseasonal monthly؛ توثيق التاريخ والوحدة"
+  },
+  "7.2": {
+    "title": "ts، الاتجاه، الموسمية، معدلات النمو",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نقرأ الزمن والموسمية؟",
+        "explanation": "AirPassengers بيانات سفر جوي شهرية فعلية من R (آلاف ركاب دوليين، 1949–1960). نموذج طلب موسمي تعليمي، وليست CPI."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نفصل الاتجاه والموسمية؟",
+        "explanation": "STL على log series منتظمة بشكل شهري. diff(log) يقارب النمو النسبي عند التغير الصغير؛ النمو الدقيق هو ratio."
+      }
+    ],
+    "application": "استهلاك أو مؤشر أسعار شهري",
+    "check": "stl فقط لسلسلة موسمية منتظمة كافية؛ growth=100*(x_t/x_{t-1}-1)؛ نمو log ≈ النسبة للتغيرات الصغيرة"
+  },
+  "7.3": {
+    "title": "Stationarity وADF وKPSS",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "ليش ما منستخدم نفس النموذج لكل سلسلة؟",
+        "explanation": "random walk غير stationary غالباً؛ ADF فرضيته الصفرية وجود unit root، وKPSS فرضيته الصفرية stationarity حول مستوى/اتجاه حسب الإعداد."
+      },
+      {
+        "scene": 2,
+        "question": "شو أثر الفرق الأول؟",
+        "explanation": "تحويل الفرق يعالج نوعاً من nonstationarity، لكن لا نفترض نجاحه بلا تشخيص. الاختبارات والتردد وترتيب lag لازم تكون مناسبة."
+      }
+    ],
+    "application": "GDP و التضخم والفرق الأول",
+    "check": "ADF H0 unit root وKPSS H0 stationarity؛ نوع deterministic term وlag موضحان؛ عدم تفسير عدم الرفض كإثبات"
+  },
+  "7.4": {
+    "title": "Baseline وExponential Smoothing",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "ليش نبدأ بتوقع بسيط؟",
+        "explanation": "Naive وseasonal naive baseline. نقص آخر 12 شهر كاختبار ولا نستعمله لاختيار النموذج."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نرى interval والتنبؤ؟",
+        "explanation": "الرسم يعرض التاريخ والتوقع وفترة عدم اليقين. الفرق بين fit وforecast، ومقارنة baseline على نفس الأفق."
+      }
+    ],
+    "application": "توقع مبيعات أو CPI",
+    "check": "المقارنة مع baseline على نفس horizon؛ seasonal عند ملاءمة التردد"
+  },
+  "7.5": {
+    "title": "ARIMA وSARIMA",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نختار ARIMA للسلسلة الموسمية؟",
+        "explanation": "auto.arima يقدّر النماذج ضمن فترة التدريب. لا نشغل search على test."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نشخص بواقي ARIMA؟",
+        "explanation": "ACF وLjung-Box كتشخيص للبواقي، ما بيضمنوا التنبؤ. نعرض actual المختبر بعد ملاءمة النموذج فقط."
+      }
+    ],
+    "application": "توقع مؤشر اقتصادي",
+    "check": "التشخيص والفترات؛ seasonal فقط مع بيانات ملائمة"
+  },
+  "7.6": {
+    "title": "VAR وcointegration/VECM",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف ننمذج مؤشرين مع بعض؟",
+        "explanation": "مثال اصطناعي stationary، كل مؤشر يعتمد على تأخراته وتأخر المؤشر الآخر. اختيار lag من التدريب فقط واستقرار roots."
+      },
+      {
+        "scene": 2,
+        "question": "متى نفكر بـVECM؟",
+        "explanation": "مثال اصطناعي لمؤشرين يتشاركان اتجاهاً عشوائياً واحداً. اختبار Johansen يفحص cointegration بشروطه، لا نفرض VECM على كل سلسلة."
+      }
+    ],
+    "application": "نمو وتضخم وفائدة",
+    "check": "lag من train فقط؛ VAR مستقر للبيانات المناسبة، VECM فقط عند cointegration؛ sample adequacy؛ توقع جدول زمن مطابق"
+  },
+  "7.7": {
+    "title": "Backtesting وscenario forecasting",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نعمل backtesting بدون تسريب المستقبل؟",
+        "explanation": "tsCV يطبق النموذج على كل rolling origin من تاريخ التدريب. نثبت same scoring origins لكل نموذج."
+      },
+      {
+        "scene": 2,
+        "question": "شو الفرق بين backtest وfinal holdout؟",
+        "explanation": "نختار بناء على التدريب ثم نقيّم النموذج المختار على آخر فترة. MASE يقسم على خطأ naïve الموسمي داخل التدريب فقط."
+      }
+    ],
+    "application": "مقارنة ETS/ARIMA/VAR وسيناريوهات",
+    "check": "fit لكل origin على تاريخه فقط؛ نفس horizon والفترات؛ MAE/RMSE/MASE train-only scaling (denom=0 => NA موثق)؛ prediction interval coverage"
+  },
+  "8.1": {
+    "title": "مشروع سوق العرض والطلب",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف ندرس ضريبة بعد تحديد نموذج السوق؟",
+        "explanation": "نحدد السؤال، المعادلات، وفرضية سوق تنافسي خطي. نحسب سيناريوهات باستخدام uniroot والتكامل لا خوارزمية مكتوبة يدوياً."
+      },
+      {
+        "scene": 2,
+        "question": "شو الأثر والحدود؟",
+        "explanation": "نقيس فائض المستهلك والمنتج والإيراد الحكومي. ما منعمم مثال خطي اصطناعي على قرار سياسة حقيقية."
+      }
+    ],
+    "application": "سوق افتراضي بضريبة ودعم وسيناريوهات",
+    "check": "التوازن، الآثار، وتوثيق الافتراضات"
+  },
+  "8.2": {
+    "title": "مشروع اقتصاد قياسي",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف ندرس ارتباط التضخم ونمو الاقتصاد بالبطالة؟",
+        "explanation": "نستخدم WDI الفعلي. هدف وصفي، ليس سببي. نحذف فقط صفوف المتغيرات المطلوبة المفقودة مع ذكر العدد، ونعتمد country fixed effects."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نراجع صلاحية النموذج ونقدم النتيجة؟",
+        "explanation": "نقارن نموذجين وصفيين بنفس البيانات، مع تحذير أن الزمن والصدمات والسببية العكسية تحتاج تصميم إضافي. الخطأ HC لا يعالج الاعتماد الزمني تلقائياً."
+      }
+    ],
+    "application": "بيانات فعلية مفتوحة أو dataset موثقة",
+    "check": "EDA، فرضيات، نموذج بديل، تفسير وقيود، لا causal claims دون تصميم"
+  },
+  "8.3": {
+    "title": "مشروع توقع مؤشر اقتصادي",
+    "scenes": [
+      {
+        "scene": 1,
+        "question": "كيف نتنبأ بتضخم كندا سنوياً؟",
+        "explanation": "WDI snapshot 1985–2023. نثبت 2019 نهاية التدريب، 2020–2023 holdout. لا نستخدم SARIMA لأن التردد سنوي."
+      },
+      {
+        "scene": 2,
+        "question": "كيف نقيّم على سنوات غير مرئية؟",
+        "explanation": "نقارن ثلاثة نماذج على نفس السنوات مع baseline، ونوضح الصدمات الاقتصادية خارج التاريخ وعدم ضمان التوقع."
+      }
+    ],
+    "application": "توقع GDP أو CPI (حسب التردد وتغطية السلسلة)",
+    "check": "تجميد cutoff وtest منهجي قبل الاختيار؛ rolling-origin داخل train/validation؛ naïve/seasonal baseline، intervals، مقارنة عادلة وتقرير محدوديات"
+  }
+}

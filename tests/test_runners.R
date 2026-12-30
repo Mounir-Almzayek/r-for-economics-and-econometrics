@@ -1,0 +1,16 @@
+# Test the independent subprocess runner with two scripts that collide in names.
+source("tools/lesson_registry.R")
+tmp <- tempfile("r-course-test ")
+dir.create(tmp)
+on.exit(unlink(tmp, recursive=TRUE), add=TRUE)
+dir.create(file.path(tmp,"01-a")); dir.create(file.path(tmp,"02-b")); dir.create(file.path(tmp,"03-fail"))
+writeLines(c("# @scene 1","x <- 10","stopifnot(x==10)","print(x)"), file.path(tmp,"01-a","lesson.R"))
+writeLines(c("# @scene 1","stopifnot(!exists('x', inherits=FALSE))","x <- 20","print(x)"), file.path(tmp,"02-b","lesson.R"))
+writeLines(c("# @scene 1","stop('deliberate failure')"), file.path(tmp,"03-fail","lesson.R"))
+paths <- discover_lessons(tmp)
+stopifnot(length(paths)==3L, identical(names(paths), c("01","02","03")))
+out <- lapply(paths, function(p) execute_lesson(p, file.path(tmp,"results"), normalizePath("tools/capture_lesson.R")))
+status <- vapply(out, function(x) x$status, character(1))
+stopifnot(identical(unname(status), c("PASS","PASS","FAIL")),
+          inherits(try(select_lesson(paths, "99"),silent=TRUE),"try-error"))
+cat("PASS runner process isolation, invalid ID and failure detection\n")

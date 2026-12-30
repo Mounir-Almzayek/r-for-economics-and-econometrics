@@ -4,7 +4,7 @@
 
 هذا هو المسار المكمّل لـ[Advanced R from Scratch](https://github.com/Mounir-Almzayek/advanced-r-from-scratch).
 
-**الحالة الآن: تأسيس وتخطيط (58 درساً مخططاً، لم تُنفّذ الدروس بعد).**
+**الحالة الآن: نسخة تطوير: 58 ملف درس مؤلف على فرع course-development؛ الاختبارات وبناء HTML قيد التنفيذ، ولم تُعتمد النتائج بعد.**
 
 - [خريطة المنهج: 58 درساً، 9 أقسام](docs/CURRICULUM.md)
 - [تصميم المستودع والمختبر التفاعلي](docs/DESIGN.md)
