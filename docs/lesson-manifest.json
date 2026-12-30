@@ -8,9 +8,9 @@
       "id": "0.1",
       "slug": "r-environment-and-packages",
       "title": "بيئة R والمشاريع والبكجات",
-      "functions": "getwd(), help(), library(), ::, sessionInfo()",
+      "functions": "Rscript --vanilla, getwd(), help(), library(), requireNamespace(), ::, sessionInfo()",
       "application": "فتح مشروع اقتصادي ومعرفة مصدر كل تابع",
-      "check": "تشغيل مستقل وفهم الفرق بين تثبيت البكج وتحميله",
+      "check": "التفريق بين install.packages() وlibrary() وpkg::؛ عدم تثبيت أي بكج أثناء الدرس",
       "path": "01-0.1-r-environment-and-packages/lesson.R"
     },
     {
@@ -60,7 +60,7 @@
       "title": "التوابع، الوسائط، scope وseed",
       "functions": "function(), return(), set.seed(), stopifnot()",
       "application": "تابع صغير لحساب النمو النسبي (ليس إعادة بناء خوارزمية)",
-      "check": "حماية المقام صفر ونتائج قابلة لإعادة التشغيل",
+      "check": "الزيادة من 100 إلى 110 هي 10%؛ المقام صفر، NA، والمدخل غير العددي يُعامل صراحة؛ seed ثابت",
       "path": "06-0.6-functions-scope-and-reproducibility/lesson.R"
     },
     {
@@ -70,7 +70,7 @@
       "title": "قراءة وتنظيف البيانات",
       "functions": "readr::read_csv(), dplyr::mutate(), tidyr::drop_na()",
       "application": "CSV مؤشرات: أنواع تواريخ ووحدات وقيم مفقودة",
-      "check": "تقرير عدد الصفوف قبل/بعد؛ لا إسقاط صامت",
+      "check": "count الصفوف قبل/بعد، readr::problems()، وحدات وتردد واضحان؛ لا إسقاط NA صامت",
       "path": "07-0.7-import-and-clean-economic-data/lesson.R"
     },
     {
@@ -101,17 +101,19 @@
       "functions": "matrix(), dim(), nrow(), ncol()",
       "application": "جدول كميات قطاعات وفترات",
       "check": "matrix(1:6,2,3,byrow=TRUE) أبعاد 2×3",
-      "path": "10-1.1-scalars-vectors-matrices/lesson.R"
+      "path": "10-1.1-scalars-vectors-matrices/lesson.R",
+      "original_lesson": "01-1.1-scalars-vectors-and-matrices-no-packages/lesson.R"
     },
     {
       "number": 11,
       "id": "1.2",
       "slug": "matrix-operations",
       "title": "عمليات المصفوفات",
-      "functions": "t(), %*%, crossprod(), rowSums(), colSums()",
+      "functions": "+, *, t(), %*%, crossprod(), rowSums(), colSums()",
       "application": "مصفوفة كميات × أسعار لإجمالي القيمة",
-      "check": "تمييز الضرب العنصري عن ضرب المصفوفات",
-      "path": "11-1.2-matrix-operations/lesson.R"
+      "check": "تطابق العمليات الأربع القديمة (الجمع، Hadamard، ضرب مصفوفات، transpose)؛ أبعاد متوافقة",
+      "path": "11-1.2-matrix-operations/lesson.R",
+      "original_lesson": "02-1.2-matrix-operations-no-packages/lesson.R"
     },
     {
       "number": 12,
@@ -120,28 +122,31 @@
       "title": "أنظمة المعادلات الخطية",
       "functions": "solve(A,b), qr.solve()",
       "application": "حل عرض وطلب خطيين كسطرين",
-      "check": "A %*% x يساوي b؛ كشف singular",
-      "path": "12-1.3-linear-systems/lesson.R"
+      "check": "A %*% x ≈ b؛ كشف singular وnear-singular باستخدام rcond()؛ الفرق بين solve() وleast squares",
+      "path": "12-1.3-linear-systems/lesson.R",
+      "original_lesson": "03-1.3-systems-of-linear-equations-gaussian-elimination/lesson.R"
     },
     {
       "number": 13,
       "id": "1.4",
       "slug": "vector-spaces-rank",
       "title": "فضاءات وشبه فضاءات واستقلال ورتبة",
-      "functions": "qr(), qr.R(), Matrix::rankMatrix()",
+      "functions": "qr(A, LAPACK=FALSE, tol=...), qr.R(), Matrix::rankMatrix()",
       "application": "مؤشرات اقتصادية تعيد التعبير عن نفس المعلومة",
-      "check": "متغير مكرر يخفض الرتبة",
-      "path": "13-1.4-vector-spaces-rank/lesson.R"
+      "check": "متغير مكرر يخفض الرتبة؛ توضيح الرتبة العددية والتسامح؛ LAPACK=TRUE لا يكتشف rank deficiency",
+      "path": "13-1.4-vector-spaces-rank/lesson.R",
+      "original_lesson": "04-1.4-vector-spaces-subspaces-linear-independence-rank-by-row-reduction/lesson.R"
     },
     {
       "number": 14,
       "id": "1.5",
       "slug": "basis-dimension-transformations",
       "title": "الأساس والبعد والتحويلات الخطية",
-      "functions": "qr.Q(), qr.R(), %*%",
+      "functions": "qr(A, LAPACK=FALSE), qr.Q(), qr.R(), %*%",
       "application": "تحويل متجه كميات إلى متجه إيرادات قطاعية",
-      "check": "أعمدة الأساس مستقلة وتولّد نفس الفضاء",
-      "path": "14-1.5-basis-dimension-transformations/lesson.R"
+      "check": "اختيار أول rank أعمدة Q فقط كأساس؛ التحقق من reconstruction مع pivot ومن نفس الفضاء",
+      "path": "14-1.5-basis-dimension-transformations/lesson.R",
+      "original_lesson": "05-1.5-basis-dimension-linear-transformations/lesson.R"
     },
     {
       "number": 15,
@@ -151,67 +156,74 @@
       "functions": "det(), determinant(), solve()",
       "application": "قابلية عكس نظام سوقين",
       "check": "A %*% solve(A) ≈ I؛ لا inverse لحل المعادلة دون ضرورة",
-      "path": "15-1.6-determinant-inverse/lesson.R"
+      "path": "15-1.6-determinant-inverse/lesson.R",
+      "original_lesson": "06-1.6-determinant-and-inverse/lesson.R"
     },
     {
       "number": 16,
       "id": "1.7",
       "slug": "rank-orthogonality",
       "title": "الرتبة والتعامد",
-      "functions": "qr(), crossprod(), Matrix::rankMatrix()",
+      "functions": "crossprod(v1,v2), qr(), Matrix::rankMatrix()",
       "application": "تمييز عوامل اقتصادية متعامدة",
-      "check": "Q'Q ≈ I",
-      "path": "16-1.7-rank-orthogonality/lesson.R"
+      "check": "crossprod(v1,v2)=0 لغير صفريين؛ Q^T Q≈I للدوران؛ تمييز basis من rank",
+      "path": "16-1.7-rank-orthogonality/lesson.R",
+      "original_lesson": "07-1.7-rank-and-orthogonality/lesson.R"
     },
     {
       "number": 17,
       "id": "1.8",
       "slug": "inner-products-projections",
       "title": "الجداء الداخلي والإسقاط العمودي",
-      "functions": "crossprod(), norm(), qr.fitted(), qr.resid()",
+      "functions": "crossprod(), sqrt(sum(x^2)), acos(), qr.fitted(), qr.resid()",
       "application": "إسقاط استهلاك على فضاء الدخل والأسعار",
-      "check": "A' residual ≈ 0",
-      "path": "17-1.8-inner-products-projections/lesson.R"
+      "check": "الجداء 32، النورم sqrt(14)، الزاوية ≈12.93°؛ رفض زاوية متجه صفري؛ A^T r≈0، P²≈P للمثالين",
+      "path": "17-1.8-inner-products-projections/lesson.R",
+      "original_lesson": "08-1.8-inner-products-and-orthogonal-projections/lesson.R"
     },
     {
       "number": 18,
       "id": "1.9",
       "slug": "eigenvalues-diagonalization",
       "title": "القيم الذاتية والمتجهات والقطرية",
-      "functions": "eigen(), qr(), solve()",
+      "functions": "eigen(symmetric=TRUE), qr(), solve()",
       "application": "استقرار نموذج انتقال بين قطاعين",
-      "check": "Av ≈ λv؛ reconstruction للمثال القابل للقطرية",
-      "path": "18-1.9-eigenvalues-diagonalization/lesson.R"
+      "check": "شرح صلة QR algorithm بـeigen دون إعادة بناء الخوارزمية؛ Av≈λv، A≈VΛV⁻¹ عند قابلية القطرية",
+      "path": "18-1.9-eigenvalues-diagonalization/lesson.R",
+      "original_lesson": "09-1.9-eigenvalues-eigenvectors-diagonalization-qr-algorithm/lesson.R"
     },
     {
       "number": 19,
       "id": "1.10",
       "slug": "positive-definite",
       "title": "المصفوفات موجبة التعريف",
-      "functions": "eigen(symmetric=TRUE), chol()",
+      "functions": "isSymmetric(), eigen(symmetric=TRUE), chol()",
       "application": "مصفوفة تباين لمحفظة ونفقات",
-      "check": "chol(A) يفشل للمثال غير موجب التعريف",
-      "path": "19-1.10-positive-definite/lesson.R"
+      "check": "التماثل أولاً؛ قيم ذاتية موجبة؛ chol يفشل للمثال غير PD؛ لا نفترض أن أي covariance موجب قطعاً",
+      "path": "19-1.10-positive-definite/lesson.R",
+      "original_lesson": "10-1.10-positive-definite-matrices/lesson.R"
     },
     {
       "number": 20,
       "id": "1.11",
       "slug": "matrix-decompositions",
       "title": "Cholesky, LU, QR, SVD",
-      "functions": "chol(), Matrix::lu(), qr(), svd()",
+      "functions": "chol(), Matrix::lu(), Matrix::expand(), qr(), svd()",
       "application": "حل وتلخيص مصفوفة مؤشرات",
-      "check": "إعادة بناء A مع permutations الصحيحة",
-      "path": "20-1.11-matrix-decompositions/lesson.R"
+      "check": "إعادة البناء مع permutation من factorization الحقيقي؛ SVD signs غير فريدة؛ لا مقارنة اتجاه singular vector حرفياً",
+      "path": "20-1.11-matrix-decompositions/lesson.R",
+      "original_lesson": "11-1.11-matrix-decompositions-cholesky-lu-qr-svd/lesson.R"
     },
     {
       "number": 21,
       "id": "1.12",
       "slug": "matrix-norms-calculus",
       "title": "معايير المصفوفات وحساب المشتقات",
-      "functions": "norm(), numDeriv::grad(), numDeriv::hessian()",
+      "functions": "norm(A,type='F'/'2'/'1'/'I'), numDeriv::grad(), numDeriv::hessian()",
       "application": "حساسية دالة التكلفة والتقريب المحلي",
-      "check": "مقارنة تدرج عددي بتدرج تحليلي بسيط",
-      "path": "21-1.12-matrix-norms-calculus/lesson.R"
+      "check": "Frobenius وspectral و1 و∞؛ تدرج x^T A x يساوي (A+A^T)x؛ تسامح عددي",
+      "path": "21-1.12-matrix-norms-calculus/lesson.R",
+      "original_lesson": "12-1.12-matrix-norms-and-matrix-calculus/lesson.R"
     },
     {
       "number": 22,
@@ -221,17 +233,19 @@
       "functions": "kronecker(), *",
       "application": "توسيع مصفوفة القطاعات عبر السنوات",
       "check": "الأبعاد والضرب العنصري صحيحان",
-      "path": "22-1.13-kronecker-hadamard/lesson.R"
+      "path": "22-1.13-kronecker-hadamard/lesson.R",
+      "original_lesson": "13-1.13-kronecker-and-hadamard-products/lesson.R"
     },
     {
       "number": 23,
       "id": "2.0",
       "slug": "statistical-distributions",
       "title": "التوزيعات والتوابع الإحصائية",
-      "functions": "lgamma(), gamma(), d/p/q/rnorm, d/p/q/rgamma, d/p/q/rbeta, pt(), qt()",
+      "functions": "gamma(), lgamma(), beta(), lbeta(), d/p/q/rnorm, d/p/q/rgamma, d/p/q/rbeta, pt(), qt(), pf(lower.tail=FALSE), dnorm(log=TRUE), quantile(type=7)",
       "application": "عدم يقين النمو والطلب",
-      "check": "p وq متعاكسان تقريباً؛ المجال والتفاوت موضحان",
-      "path": "23-2.0-statistical-distributions/lesson.R"
+      "check": "تغطية كل التوابع الـ15 الأصلية؛ inverse CDF بعيداً عن الأطراف؛ F upper tail بلا 1-pf؛ التمييز بين sample quantile وtheoretical quantile",
+      "path": "23-2.0-statistical-distributions/lesson.R",
+      "original_lesson": "14-2.0-statistical-helper-functions-used-by-sections-2-3-and-4/lesson.R"
     },
     {
       "number": 24,
@@ -241,17 +255,19 @@
       "functions": "lm(), model.matrix(), coef(), logLik(), sigma(), residuals()",
       "application": "محددات الطلب مع السعر والدخل",
       "check": "مقارنة مع lm.fit؛ التفريق RSS/n وRSS/(n-k)",
-      "path": "24-2.1-multiple-regression-ols-mle/lesson.R"
+      "path": "24-2.1-multiple-regression-ols-mle/lesson.R",
+      "original_lesson": "15-2.1-multiple-linear-regression-matrix-form-ols-mle/lesson.R"
     },
     {
       "number": 25,
       "id": "2.2",
       "slug": "inference-and-confidence",
       "title": "الاستدلال ومجالات الثقة والاختبارات",
-      "functions": "summary(), confint(), t.test(), anova()",
+      "functions": "summary(), confint(), t.test(), anova(), pf(lower.tail=FALSE)",
       "application": "هل أثر السعر مختلف عن الصفر؟",
-      "check": "مجال الثقة وتفسير p دون ادعاء احتمال صحة H0",
-      "path": "25-2.2-inference-and-confidence/lesson.R"
+      "check": "overall F-test وsequential Type-I ANOVA تتغير بإعادة ترتيب المتغيرات؛ تفسير CI وp دون افتراض احتمال صحة H0",
+      "path": "25-2.2-inference-and-confidence/lesson.R",
+      "original_lesson": "16-2.2-inference-confidence-intervals-and-hypothesis-tests/lesson.R"
     },
     {
       "number": 26,
@@ -261,17 +277,19 @@
       "functions": "car::vif(), plot.lm(), lmtest::bptest(), influence.measures()",
       "application": "تشخيص نموذج الاستهلاك",
       "check": "الرسوم تربط بأخطاء افتراضات النموذج",
-      "path": "26-2.3-regression-diagnostics/lesson.R"
+      "path": "26-2.3-regression-diagnostics/lesson.R",
+      "original_lesson": "17-2.3-diagnostics-multicollinearity-vif-and-residual-analysis/lesson.R"
     },
     {
       "number": 27,
       "id": "2.4",
       "slug": "model-selection",
       "title": "AIC, BIC واختيار النموذج",
-      "functions": "AIC(), BIC(), step(), predict()",
+      "functions": "AIC(), BIC(), extractAIC(), step(direction='forward', scope=..., k=2 أو log(n)), predict()",
       "application": "مقارنة نماذج الطلب",
-      "check": "AIC/BIC على نفس observations؛ holdout مستقل",
-      "path": "27-2.4-model-selection/lesson.R"
+      "check": "المقارنة على نفس observations؛ AIC(lm) وextractAIC قد يختلفان بثابت؛ لا خلط selection/test أو تفسير post-selection p كأنها مسبقة",
+      "path": "27-2.4-model-selection/lesson.R",
+      "original_lesson": "18-2.4-variable-and-model-selection-aic-bic-forward-stepwise/lesson.R"
     },
     {
       "number": 28,
@@ -280,8 +298,9 @@
       "title": "WLS",
       "functions": "lm(weights=...)",
       "application": "خطأ متزايد مع حجم المتجر",
-      "check": "الأوزان مقلوب التباين عندما تكون معلومة",
-      "path": "28-2.5a-weighted-least-squares/lesson.R"
+      "check": "الأوزان موجبة ومقلوب التباين عندما تكون معلومة؛ لا خلطها مع تكرار الملاحظات",
+      "path": "28-2.5a-weighted-least-squares/lesson.R",
+      "original_lesson": "19-2.5-wls-gls-glm-logistic-and-linear-mixed-effects-models/lesson.R"
     },
     {
       "number": 29,
@@ -290,8 +309,9 @@
       "title": "GLS",
       "functions": "nlme::gls(), nlme::corAR1()",
       "application": "بواقي مرتبطة زمنياً",
-      "check": "المقارنة مع OLS على نفس البيانات",
-      "path": "29-2.5b-generalized-least-squares/lesson.R"
+      "check": "ترتيب الوقت داخل المجموعة؛ معامل AR(1) قابل للتقدير؛ بيانات OLS وGLS نفسها؛ المقارنة بين fixed effects بـML لا REML",
+      "path": "29-2.5b-generalized-least-squares/lesson.R",
+      "original_lesson": "19-2.5-wls-gls-glm-logistic-and-linear-mixed-effects-models/lesson.R"
     },
     {
       "number": 30,
@@ -301,27 +321,30 @@
       "functions": "glm(family=binomial()), predict(type='response')",
       "application": "احتمال شراء سلعة أو تعثر",
       "check": "الاحتمال بين 0 و1؛ لا تفسر log-odds كنقطة مئوية",
-      "path": "30-2.5c-generalized-linear-models/lesson.R"
+      "path": "30-2.5c-generalized-linear-models/lesson.R",
+      "original_lesson": "19-2.5-wls-gls-glm-logistic-and-linear-mixed-effects-models/lesson.R"
     },
     {
       "number": 31,
       "id": "2.5d",
       "slug": "mixed-effects",
       "title": "Linear mixed-effects",
-      "functions": "nlme::lme() أو lme4::lmer()",
+      "functions": "nlme::lme(method='REML'), nlme::fixef(), nlme::ranef()",
       "application": "اختلاف مستويات الفروع/البلدان",
-      "check": "مقارنة fixed وrandom effects بتصميم صحيح",
-      "path": "31-2.5d-mixed-effects/lesson.R"
+      "check": "random intercept منفصل عن fixed effect؛ تفسير shrinkage؛ التحقق من convergence وعدم مقارنة REML بين fixed effects مختلفة",
+      "path": "31-2.5d-mixed-effects/lesson.R",
+      "original_lesson": "19-2.5-wls-gls-glm-logistic-and-linear-mixed-effects-models/lesson.R"
     },
     {
       "number": 32,
       "id": "2.6",
       "slug": "conjugate-bayesian-regression",
       "title": "Bayesian linear regression: exact Normal–Inverse-Gamma",
-      "functions": "crossprod(), solve(), qt(), rgamma(), mvtnorm::rmvnorm()",
+      "functions": "crossprod(), solve(), qt(), MCMCpack::rinvgamma(), mvtnorm::rmvnorm()",
       "application": "تحديث التوقعات السابقة لنمو الطلب",
-      "check": "صيغ posterior التحليلية تحت prior محدد؛ تحقق مقابل تقريب Monte Carlo",
-      "path": "32-2.6-conjugate-bayesian-regression/lesson.R"
+      "check": "β|σ²~N(m₀,σ²V₀), σ²~IG(a₀,b₀)؛ mn/Vn/an/bn ومجالات Student-t وmean إذا an>1؛ تحقق analytic vs Monte Carlo تحت prior نفسه",
+      "path": "32-2.6-conjugate-bayesian-regression/lesson.R",
+      "original_lesson": "20-2.6-bayesian-linear-regression-exact-conjugate-normal-inverse-gamma-posterio/lesson.R"
     },
     {
       "number": 33,
@@ -330,8 +353,9 @@
       "title": "Random vectors, covariance, Mahalanobis",
       "functions": "cov(), cor(), mahalanobis(), mvtnorm::rmvnorm()",
       "application": "مؤشرات دخل وتضخم وبطالة مترابطة",
-      "check": "تمييز correlated vs independent ومحاور بوحداتها",
-      "path": "33-3.1-random-vectors-covariance/lesson.R"
+      "check": "mahalanobis() يعيد المسافة المربعة D²؛ covariance sample denominator n-1؛ كشف covariance singular",
+      "path": "33-3.1-random-vectors-covariance/lesson.R",
+      "original_lesson": "21-3.1-random-vectors-covariance-matrices-mahalanobis-distance/lesson.R"
     },
     {
       "number": 34,
@@ -340,8 +364,9 @@
       "title": "Wishart, Multinomial, Dirichlet",
       "functions": "rWishart(), rmultinom(), MCMCpack::rdirichlet()",
       "application": "توزيع حصص الإنفاق وعدم يقين التباين",
-      "check": "الحصص تجمع 1 والمتغيرات العدّية تجمع n",
-      "path": "34-3.2-multivariate-distributions/lesson.R"
+      "check": "rWishart: E[W]=dfΣ؛ rmultinom: مجموع الأعمدة n؛ Dirichlet: مجموع الصفوف 1؛ تحقق orientation",
+      "path": "34-3.2-multivariate-distributions/lesson.R",
+      "original_lesson": "22-3.2-multivariate-distributions-wishart-multinomial-dirichlet/lesson.R"
     },
     {
       "number": 35,
@@ -351,27 +376,30 @@
       "functions": "dbeta(), qbeta(), rbeta(), dbinom()",
       "application": "احتمال الاستجابة لعرض ترويجي",
       "check": "posterior Beta(a+x,b+n-x)",
-      "path": "35-4.1-beta-binomial/lesson.R"
+      "path": "35-4.1-beta-binomial/lesson.R",
+      "original_lesson": "23-4.1-conjugate-priors-beta-binomial/lesson.R"
     },
     {
       "number": 36,
       "id": "4.2",
       "slug": "mcmc-metropolis-gibbs",
       "title": "MCMC: Metropolis–Hastings وGibbs",
-      "functions": "MCMCpack::MCMCmetrop1R(), MCMCpack::MCMCregress(), coda::effectiveSize()",
+      "functions": "MCMCpack::MCMCmetrop1R(), MCMCpack::MCMCregress(), coda::mcmc.list(), coda::effectiveSize(), coda::gelman.diag()",
       "application": "تقدير توزيع تأثير السعر",
-      "check": "سلاسل مستقلة وتشخيص convergence؛ لا إعادة كتابة sampler",
-      "path": "36-4.2-mcmc-metropolis-gibbs/lesson.R"
+      "check": "MH normal mean مقابل posterior analytic؛ Gibbs mean/unknown variance عبر intercept-only MCMCregress؛ seed صريح منفصل لكل chain؛ trace/ESS/R-hat وتشخيص convergence",
+      "path": "36-4.2-mcmc-metropolis-gibbs/lesson.R",
+      "original_lesson": "24-4.2-mcmc-metropolis-hastings-and-gibbs-sampling/lesson.R"
     },
     {
       "number": 37,
       "id": "4.3",
       "slug": "bayesian-predictive-model-comparison",
       "title": "Bayesian regression: PPC, WAIC, LOO",
-      "functions": "MCMCpack::MCMCregress(), bayesplot::ppc_dens_overlay(), loo::waic(), loo::loo()",
+      "functions": "MCMCpack::MCMCregress(), bayesplot::ppc_dens_overlay(), dnorm(log=TRUE), loo::waic(), loo::loo(), loo::loo_compare()",
       "application": "توزيع الطلب المتوقع ومقارنة نماذج",
-      "check": "مصفوفة log-likelihood per draw×observation؛ نفس observations؛ تحقق تشخيصي",
-      "path": "37-4.3-bayesian-predictive-model-comparison/lesson.R"
+      "check": "prior β~N(b0,B0^-1) مستقل عن σ²؛ IG(c0/2,d0/2)؛ yrep/log_lik draw×observation؛ PPC mean/sd/max ليس p-value كلاسيكي؛ Pareto-k/WAIC warnings",
+      "path": "37-4.3-bayesian-predictive-model-comparison/lesson.R",
+      "original_lesson": "25-4.3-advanced-bayesian-regression-gibbs-posterior-predictive-checks-waic/lesson.R"
     },
     {
       "number": 38,
@@ -380,7 +408,7 @@
       "title": "العرض والطلب والتوازن",
       "functions": "uniroot(), ggplot2::geom_line()",
       "application": "Qd=100−2P, Qs=20+2P",
-      "check": "P*=20, Q*=60؛ رفض مجال لا يحصر الجذر",
+      "check": "P*=20, Q*=60؛ مجال [0,50]، bracket بلا sign change يرفض، الحد الاقتصادي للكمية غير السالبة",
       "path": "38-5.1-supply-demand-equilibrium/lesson.R"
     },
     {
@@ -400,7 +428,7 @@
       "title": "ضرائب ودعم وحدود سعرية",
       "functions": "uniroot(), integrate()",
       "application": "وتد ضريبي وانتقال العبء وفقدان الرفاه",
-      "check": "سعر المستهلك−سعر المنتج=الضريبة؛ deadweight loss غير سالب",
+      "check": "Pc−Pp=tax؛ مثال tax=10: Pc=25, Pp=15, Q=50, DWL=50 (نفس السوق الخطي)؛ سقف/أرضية سعرية تشمل binding/nonbinding ونقص/فائض",
       "path": "40-5.3-taxes-subsidies-price-controls/lesson.R"
     },
     {
@@ -410,7 +438,7 @@
       "title": "منفعة المستهلك والإنتاج والتكلفة",
       "functions": "optim(), optimize(), constrOptim()",
       "application": "اختيار سلة مع قيد ميزانية وإنتاج بتكلفة دنيا",
-      "check": "قيد الميزانية محترم؛ تحقق من feasible solution",
+      "check": "constrOptim يبدأ strictly feasible؛ قيد ميزانية feasible، حدود عدم السلبية، corner solution عند تحقق شروطه",
       "path": "41-5.4-consumer-producer-optimization/lesson.R"
     },
     {
@@ -440,7 +468,7 @@
       "title": "Robust وHAC standard errors",
       "functions": "sandwich::vcovHC(), sandwich::NeweyWest(), lmtest::coeftest()",
       "application": "تباين غير ثابت وارتباط متسلسل",
-      "check": "المعامل نفسه وتختلف أخطاء التقدير؛ ملاءمة نوع VCOV",
+      "check": "HC لمشاهدات مستقلة بتباين غير ثابت؛ HAC عند dependence زمني مرتب؛ coef ثابت وVCOV يتغير؛ lag موثق",
       "path": "44-6.2-robust-inference/lesson.R"
     },
     {
@@ -468,9 +496,9 @@
       "id": "6.5",
       "slug": "endogeneity-and-iv",
       "title": "Endogeneity وIV/2SLS",
-      "functions": "fixest::feols() بصيغة IV",
+      "functions": "fixest::feols() بصيغة IV, fixest::fitstat()",
       "application": "تقدير أثر السعر عند تزامن العرض والطلب",
-      "check": "شرح relevance وexclusion؛ اختبار weak instruments؛ لا ادعاء السببية آلياً",
+      "check": "relevance وexclusion (الأخير ليس مثبتاً باختبار واحد)؛ first-stage/weak-IV diagnostics؛ لا ادعاء السببية آلياً",
       "path": "47-6.5-endogeneity-and-iv/lesson.R"
     },
     {
@@ -480,7 +508,7 @@
       "title": "Difference-in-Differences",
       "functions": "fixest::feols(), fixest::i()",
       "application": "تغيير ضريبة/سياسة في مجموعتين",
-      "check": "pre-trends، التوقيت، افتراض parallel trends؛ عدم التعميم السببي",
+      "check": "مثال 2×2 ثم event-time إن كانت البيانات تسمح؛ pre-trends ليست إثبات parallel trends؛ لا TWFE بسيط مع staggered treatment غير متجانس",
       "path": "48-6.6-causal-design-did/lesson.R"
     },
     {
@@ -490,7 +518,7 @@
       "title": "GDP وCPI والتضخم والبطالة وسعر الصرف",
       "functions": "WDI::WDI() تحديث اختياري، dplyr, readr",
       "application": "تحليل بيانات رسمية سنوية",
-      "check": "اسم السلسلة، البلد، الوحدة، السنة والمصدر موثقة؛ لا خلط CPI level بمعدل التضخم",
+      "check": "GDP الحقيقي/نموه، CPI level/Inflation rate، البطالة وتعريف العملة؛ السلاسل السنوية من WDI غير مناسبة لseasonal monthly؛ توثيق التاريخ والوحدة",
       "path": "49-7.1-economic-indicators-and-units/lesson.R"
     },
     {
@@ -500,7 +528,7 @@
       "title": "ts، الاتجاه، الموسمية، معدلات النمو",
       "functions": "ts(), diff(), log(), stl(), acf()",
       "application": "استهلاك أو مؤشر أسعار شهري",
-      "check": "محور الزمن صحيح؛ لا حساب موسمية لبيانات سنوية",
+      "check": "stl فقط لسلسلة موسمية منتظمة كافية؛ growth=100*(x_t/x_{t-1}-1)؛ نمو log ≈ النسبة للتغيرات الصغيرة",
       "path": "50-7.2-time-series-and-growth/lesson.R"
     },
     {
@@ -510,7 +538,7 @@
       "title": "Stationarity وADF وKPSS",
       "functions": "urca::ur.df(), urca::ur.kpss(), diff()",
       "application": "GDP و التضخم والفرق الأول",
-      "check": "اختلاف الفرضيات الصفرية؛ معالجة الاتجاه",
+      "check": "ADF H0 unit root وKPSS H0 stationarity؛ نوع deterministic term وlag موضحان؛ عدم تفسير عدم الرفض كإثبات",
       "path": "51-7.3-stationarity-and-unit-roots/lesson.R"
     },
     {
@@ -538,9 +566,9 @@
       "id": "7.6",
       "slug": "var-and-cointegration",
       "title": "VAR وcointegration/VECM",
-      "functions": "vars::VAR(), vars::VARselect(), urca::ca.jo()",
+      "functions": "vars::VAR(), vars::VARselect(), vars::roots(), urca::ca.jo(), vars::vec2var()",
       "application": "نمو وتضخم وفائدة",
-      "check": "اختيار lag من التدريب فقط، استقرار النظام، cointegration ضمن شروطه",
+      "check": "lag من train فقط؛ VAR مستقر للبيانات المناسبة، VECM فقط عند cointegration؛ sample adequacy؛ توقع جدول زمن مطابق",
       "path": "54-7.6-var-and-cointegration/lesson.R"
     },
     {
@@ -548,9 +576,9 @@
       "id": "7.7",
       "slug": "forecast-evaluation-and-scenarios",
       "title": "Backtesting وscenario forecasting",
-      "functions": "forecast::tsCV(), forecast::accuracy(), predict()",
+      "functions": "forecast::tsCV() للـunivariate، forecast::accuracy()، rolling origins مستقلة للـVAR",
       "application": "مقارنة ETS/ARIMA/VAR وسيناريوهات",
-      "check": "rolling-origin بلا future leakage، MAE/RMSE/MASE على نفس التواريخ",
+      "check": "fit لكل origin على تاريخه فقط؛ نفس horizon والفترات؛ MAE/RMSE/MASE train-only scaling (denom=0 => NA موثق)؛ prediction interval coverage",
       "path": "55-7.7-forecast-evaluation-and-scenarios/lesson.R"
     },
     {
@@ -580,7 +608,7 @@
       "title": "مشروع توقع مؤشر اقتصادي",
       "functions": "WDI (بيانات سنوية) أو مصدر شهري رسمي، forecast, vars عند توفر عينة",
       "application": "توقع GDP أو CPI (حسب التردد وتغطية السلسلة)",
-      "check": "holdout زمني، rolling backtest، baseline وفترات توقع، تقرير محدوديات",
+      "check": "تجميد cutoff وtest منهجي قبل الاختيار؛ rolling-origin داخل train/validation؛ naïve/seasonal baseline، intervals، مقارنة عادلة وتقرير محدوديات",
       "path": "58-8.3-capstone-macro-forecast/lesson.R"
     }
   ]

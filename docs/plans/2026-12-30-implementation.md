@@ -10,6 +10,11 @@
 
 **Spec:** [DESIGN.md](../DESIGN.md), [CURRICULUM.md](../CURRICULUM.md), [lesson-manifest.json](../lesson-manifest.json).
 
+## Commands and acceptance evidence
+- `Rscript --vanilla setup.R --group core` (explicit installation) and `Rscript --vanilla setup.R --check --group core` (read-only package check); data/math/statistics/bayesian/econometrics/forecasting/build groups.
+- `Rscript --vanilla run_lesson.R 02`; `Rscript --vanilla run_all.R`; `Rscript --vanilla tests/test_runners.R`; `Rscript --vanilla tools/build_lab.R` and `Rscript --vanilla tests/test_prototypes.R`. Run every lesson separately and capture R/session/exit/hash, no network by default.
+- Browser tests on local file with network disabled; verify state synchronization at target sizes, actual source/output correspondence, accessibility and console errors. No paid billing changes.
+
 ## Global Constraints
 - Original repository stays unchanged, all 25 concepts mapped. 58 independent lessons exactly as the manifest.
 - Base functions preferred; no scratch implementations of statistics or matrix algorithms. Explicit package installation and data-refresh only.
@@ -59,13 +64,13 @@ Files: manifest IDs 1.1–1.13, `tests/test_linear_algebra.R`.
 ### Task 5 — Statistics, regression and Bayesian
 Files: manifest 2.0–4.3, `tests/test_statistics.R`, `tests/test_bayesian.R`.
 - [ ] Provide seeded data and explicit tolerances; test OLS coefficient match against lm.fit, residual consistency, variance MLE vs unbiased, probabilities [0,1], conjugate Beta posterior shape, distributions sums; test singular predictors and compare models on same observations.
-- [ ] Implement statistics lessons and 2.5 split with lm/glm/nlme, then multivariate and Bayesian examples with tested CRAN package APIs. Exact conjugate regression uses stated prior and direct matrix/distribution calls; advanced Gibbs and MH use package samplers. Use at least two independently seeded chains and diagnostics; do not assume convergence.
-- [ ] Validate model output, PP checks, pointwise log-likelihood dimensions and WAIC/LOO diagnostics. Different priors must be explicitly distinguished; no claim that two parameterizations are identical.
+- [ ] Implement statistics lessons and 2.5 split with lm/glm/nlme, then multivariate and Bayesian examples with tested CRAN package APIs. Exact conjugate regression uses stated prior and direct matrix/distribution calls; advanced Gibbs and MH use package samplers. Use at least four explicit independently seeded chains and diagnostics; do not assume convergence.
+- [ ] Validate model output, PP checks, pointwise log-likelihood dimensions and WAIC/LOO diagnostics. Different priors must be explicitly distinguished: Normal–Inverse-Gamma β|σ² in 2.6 is not independent β as in MCMCregress. Verify B0 precision and IG(c0/2,d0/2). PPC simulated yrep and pointwise log_lik are draws × observations; report Pareto-k and WAIC diagnostics.
 - [ ] Run and inspect outputs; document any known warnings; commit.
 
 ### Task 6 — Mathematical economics
 Files: IDs 5.2–5.5 plus prototype 5.1; `tests/test_mathematical_economics.R`.
-- [ ] Test tax wedge, surplus integration, constrained optimum feasibility, nonnegative quantities, invalid interval/Leontief feasibility.
+- [ ] Test tax wedge and exact tax=10 scenario Pc=25 Pp=15 Q=50 DWL=50 for the prototype equations; binding/nonbinding controls, surplus integration, constrained optimum feasibility, nonnegative quantities, invalid interval/Leontief feasibility.
 - [ ] Implement ready functions uniroot/optim/integrate/solve; examples make economic assumptions explicit. Show scenarios with changing prices/quantities and coherent graph/caption.
 - [ ] Run all five lessons and browser visual checks; commit.
 
@@ -78,7 +83,7 @@ Files: IDs 6.1–6.6; `tests/test_econometrics.R`.
 ### Task 8 — Macroeconomic forecasting
 Files: IDs 7.1–7.7; `data/metadata.csv`, optional `tools/refresh_data.R`, `tests/test_forecasting.R`.
 - [ ] Select official/licensed series with coverage and frequency documented. Use a public reproducible snapshot and refresh tool opt-in. Test years unique/ordered, percent vs index units, missingness and annual series rejected for seasonal model.
-- [ ] Test chronological training/validation/final holdout with no future values in fit; baseline predictions and metrics aligned on same dates; MASE denominator train-only. Test rolling-origin evaluation.
+- [ ] Test chronological training/validation/final holdout with no future values in fit; baseline predictions and metrics aligned on same dates; MASE denominator train-only, zero denominator => explicit NA. Test rolling-origin evaluation: forecast::tsCV for univariate, separate multivariate rolling window calling VAR on training only.
 - [ ] Implement WDI and selected official series, stationarity, ETS, ARIMA/SARIMA, VAR/VECM only with adequate data. Show observed vs forecast intervals and uncertainty, not only point forecasts.
 - [ ] Run and compare each model with naive baseline, capture actual metrics and checks; commit.
 
