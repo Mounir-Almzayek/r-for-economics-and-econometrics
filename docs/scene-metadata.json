@@ -14,7 +14,11 @@
       }
     ],
     "application": "فتح مشروع اقتصادي ومعرفة مصدر كل تابع",
-    "check": "التفريق بين install.packages() وlibrary() وpkg::؛ عدم تثبيت أي بكج أثناء الدرس"
+    "check": "التفريق بين install.packages() وlibrary() وpkg::؛ عدم تثبيت أي بكج أثناء الدرس",
+    "practice": {
+      "question": "قبل تثبيت بكج، هل كفاية تكتب library()؟",
+      "answer": "لا. install.packages تثبته، library يحمّل المثبّت، وpkg:: يستدعي تابعاً باسمه المؤهل."
+    }
   },
   "0.2": {
     "title": "المتغيرات والأنواع والعمليات",
@@ -31,7 +35,11 @@
       }
     ],
     "application": "حساب إيرادات متجر وتكلفته وربحه",
-    "check": "100×12−850 = 350"
+    "check": "100×12−850 = 350",
+    "practice": {
+      "question": "لو زادت الكمية إلى 110 والسعر والتكلفة ثابتين، كم الربح؟",
+      "answer": "110×12−850 = 470 وحدة نقدية."
+    }
   },
   "0.3": {
     "title": "المتجهات والفهرسة وNA",
@@ -48,7 +56,11 @@
       }
     ],
     "application": "أسعار 6 أشهر ومؤشرات مفقودة",
-    "check": "لا يعامل NA كصفر؛ الفهرسة تبدأ من 1"
+    "check": "لا يعامل NA كصفر؛ الفهرسة تبدأ من 1",
+    "practice": {
+      "question": "إذا NA بالسلسلة، هل mean(x) يطلع متوسط المشاهدات تلقائياً؟",
+      "answer": "لا. يرجع NA افتراضياً؛ mean(x,na.rm=TRUE) يستبعدها صراحة."
+    }
   },
   "0.4": {
     "title": "Lists وfactors وdata frames",
@@ -65,7 +77,11 @@
       }
     ],
     "application": "جدول أسعار مناطق وأشهر",
-    "check": "كل عمود بطول صحيح؛ factor لا يتحول إلى سعر رقمي خاطئ"
+    "check": "كل عمود بطول صحيح؛ factor لا يتحول إلى سعر رقمي خاطئ",
+    "practice": {
+      "question": "كيف تختار عمود price من market؟",
+      "answer": "market$price، أو market[['price']]؛ العامل يمثل الفئات."
+    }
   },
   "0.5": {
     "title": "الشروط والحلقات والـvectorization",
@@ -82,7 +98,11 @@
       }
     ],
     "application": "تصنيف التضخم وحساب تغير الأسعار",
-    "check": "الحل الحلقي والـvectorized يعيدان نفس التصنيف"
+    "check": "الحل الحلقي والـvectorized يعيدان نفس التصنيف",
+    "practice": {
+      "question": "شو تصنيف قيمة التضخم 10 في المثال؟",
+      "answer": "High، لأن الشرط >=10 وليس >10."
+    }
   },
   "0.6": {
     "title": "التوابع، الوسائط، scope وseed",
@@ -99,7 +119,11 @@
       }
     ],
     "application": "تابع صغير لحساب النمو النسبي (ليس إعادة بناء خوارزمية)",
-    "check": "الزيادة من 100 إلى 110 هي 10%؛ المقام صفر، NA، والمدخل غير العددي يُعامل صراحة؛ seed ثابت"
+    "check": "الزيادة من 100 إلى 110 هي 10%؛ المقام صفر، NA، والمدخل غير العددي يُعامل صراحة؛ seed ثابت",
+    "practice": {
+      "question": "ماذا لو كانت القيمة السابقة صفر؟",
+      "answer": "معدل النمو النسبي غير معرّف، فنرفض القسمة على صفر."
+    }
   },
   "0.7": {
     "title": "قراءة وتنظيف البيانات",
@@ -116,7 +140,11 @@
       }
     ],
     "application": "CSV مؤشرات: أنواع تواريخ ووحدات وقيم مفقودة",
-    "check": "count الصفوف قبل/بعد، readr::problems()، وحدات وتردد واضحان؛ لا إسقاط NA صامت"
+    "check": "count الصفوف قبل/بعد، readr::problems()، وحدات وتردد واضحان؛ لا إسقاط NA صامت",
+    "practice": {
+      "question": "كم صف بقي بعد حذف NA في مثال CSV؟",
+      "answer": "3 من 4، وذكرنا المفقود بدل إسقاطه بصمت."
+    }
   },
   "0.8": {
     "title": "تصفية وتجميع وربط البيانات",
@@ -133,7 +161,11 @@
       }
     ],
     "application": "ربط مؤشرات البلدان على المفتاح بلد/سنة",
-    "check": "كشف تكرار المفتاح وفشل many-to-many غير المقصود"
+    "check": "كشف تكرار المفتاح وفشل many-to-many غير المقصود",
+    "practice": {
+      "question": "ليش المفتاح بلد وسنة لازم يكون فريد؟",
+      "answer": "حتى ما يتضاعف عدد الصفوف عند الربط many-to-many غير المقصود."
+    }
   },
   "0.9": {
     "title": "رسوم وإحصاء وصفي",
@@ -150,7 +182,11 @@
       }
     ],
     "application": "سلاسل أسعار ودخل وتوزيع",
-    "check": "محاور ووحدات صحيحة ونتائج summary حقيقية"
+    "check": "محاور ووحدات صحيحة ونتائج summary حقيقية",
+    "practice": {
+      "question": "هل CPI الصاعد يعني معدل التضخم نفسه يصعد دائماً؟",
+      "answer": "لا. المستوى ممكن يزيد بمعدل أبطأ."
+    }
   },
   "1.1": {
     "title": "Scalars, vectors, matrices",
@@ -167,7 +203,11 @@
       }
     ],
     "application": "جدول كميات قطاعات وفترات",
-    "check": "matrix(1:6,2,3,byrow=TRUE) أبعاد 2×3"
+    "check": "matrix(1:6,2,3,byrow=TRUE) أبعاد 2×3",
+    "practice": {
+      "question": "شو أبعاد matrix(1:6,nrow=2,ncol=3)؟",
+      "answer": "صفّان وثلاثة أعمدة."
+    }
   },
   "1.2": {
     "title": "عمليات المصفوفات",
@@ -184,7 +224,11 @@
       }
     ],
     "application": "مصفوفة كميات × أسعار لإجمالي القيمة",
-    "check": "تطابق العمليات الأربع القديمة (الجمع، Hadamard، ضرب مصفوفات، transpose)؛ أبعاد متوافقة"
+    "check": "تطابق العمليات الأربع القديمة (الجمع، Hadamard، ضرب مصفوفات، transpose)؛ أبعاد متوافقة",
+    "practice": {
+      "question": "هل A*B يساوي A %*% B؟",
+      "answer": "لا؛ * عنصر بعنصر، و%*% يجمع جداءات الصف والعمود."
+    }
   },
   "1.3": {
     "title": "أنظمة المعادلات الخطية",
@@ -201,7 +245,11 @@
       }
     ],
     "application": "حل عرض وطلب خطيين كسطرين",
-    "check": "A %*% x ≈ b؛ كشف singular وnear-singular باستخدام rcond()؛ الفرق بين solve() وleast squares"
+    "check": "A %*% x ≈ b؛ كشف singular وnear-singular باستخدام rcond()؛ الفرق بين solve() وleast squares",
+    "practice": {
+      "question": "لو محدد A صفر، هل solve(A,b) يعطي حلاً وحيداً؟",
+      "answer": "لا، المثال المفرد لا يضمن حلاً وحيداً."
+    }
   },
   "1.4": {
     "title": "فضاءات وشبه فضاءات واستقلال ورتبة",
@@ -218,7 +266,11 @@
       }
     ],
     "application": "مؤشرات اقتصادية تعيد التعبير عن نفس المعلومة",
-    "check": "متغير مكرر يخفض الرتبة؛ توضيح الرتبة العددية والتسامح؛ LAPACK=TRUE لا يكتشف rank deficiency"
+    "check": "متغير مكرر يخفض الرتبة؛ توضيح الرتبة العددية والتسامح؛ LAPACK=TRUE لا يكتشف rank deficiency",
+    "practice": {
+      "question": "إذا العمود الثالث مجموع عمودين مستقلين، كم الرتبة؟",
+      "answer": "2 وليس 3."
+    }
   },
   "1.5": {
     "title": "الأساس والبعد والتحويلات الخطية",
@@ -235,7 +287,11 @@
       }
     ],
     "application": "تحويل متجه كميات إلى متجه إيرادات قطاعية",
-    "check": "اختيار أول rank أعمدة Q فقط كأساس؛ التحقق من reconstruction مع pivot ومن نفس الفضاء"
+    "check": "اختيار أول rank أعمدة Q فقط كأساس؛ التحقق من reconstruction مع pivot ومن نفس الفضاء",
+    "practice": {
+      "question": "هل عدد أعمدة Q كله دائماً هو البعد؟",
+      "answer": "لا؛ نختار عدد الأعمدة الموافقة للرتبة."
+    }
   },
   "1.6": {
     "title": "المحدد والمقلوب",
@@ -252,7 +308,11 @@
       }
     ],
     "application": "قابلية عكس نظام سوقين",
-    "check": "A %*% solve(A) ≈ I؛ لا inverse لحل المعادلة دون ضرورة"
+    "check": "A %*% solve(A) ≈ I؛ لا inverse لحل المعادلة دون ضرورة",
+    "practice": {
+      "question": "كيف تتأكد أن المقلوب صحيح؟",
+      "answer": "A %*% solve(A) ≈ I عددياً."
+    }
   },
   "1.7": {
     "title": "الرتبة والتعامد",
@@ -269,7 +329,11 @@
       }
     ],
     "application": "تمييز عوامل اقتصادية متعامدة",
-    "check": "crossprod(v1,v2)=0 لغير صفريين؛ Q^T Q≈I للدوران؛ تمييز basis من rank"
+    "check": "crossprod(v1,v2)=0 لغير صفريين؛ Q^T Q≈I للدوران؛ تمييز basis من rank",
+    "practice": {
+      "question": "شو قيمة الجداء الداخلي لمتجهين متعامدين؟",
+      "answer": "صفر، بشرط أن يكون كلاهما غير صفري عند تفسير الزاوية."
+    }
   },
   "1.8": {
     "title": "الجداء الداخلي والإسقاط العمودي",
@@ -286,7 +350,11 @@
       }
     ],
     "application": "إسقاط استهلاك على فضاء الدخل والأسعار",
-    "check": "الجداء 32، النورم sqrt(14)، الزاوية ≈12.93°؛ رفض زاوية متجه صفري؛ A^T r≈0، P²≈P للمثالين"
+    "check": "الجداء 32، النورم sqrt(14)، الزاوية ≈12.93°؛ رفض زاوية متجه صفري؛ A^T r≈0، P²≈P للمثالين",
+    "practice": {
+      "question": "شو شرط الباقي عن الإسقاط؟",
+      "answer": "A^T r≈0؛ الباقي متعامد مع فضاء الأعمدة."
+    }
   },
   "1.9": {
     "title": "القيم الذاتية والمتجهات والقطرية",
@@ -303,7 +371,11 @@
       }
     ],
     "application": "استقرار نموذج انتقال بين قطاعين",
-    "check": "شرح صلة QR algorithm بـeigen دون إعادة بناء الخوارزمية؛ Av≈λv، A≈VΛV⁻¹ عند قابلية القطرية"
+    "check": "شرح صلة QR algorithm بـeigen دون إعادة بناء الخوارزمية؛ Av≈λv، A≈VΛV⁻¹ عند قابلية القطرية",
+    "practice": {
+      "question": "شو العلاقة التي نستخدمها للتحقق من eigen؟",
+      "answer": "A v = λ v لكل متجه ذاتي."
+    }
   },
   "1.10": {
     "title": "المصفوفات موجبة التعريف",
@@ -320,7 +392,11 @@
       }
     ],
     "application": "مصفوفة تباين لمحفظة ونفقات",
-    "check": "التماثل أولاً؛ قيم ذاتية موجبة؛ chol يفشل للمثال غير PD؛ لا نفترض أن أي covariance موجب قطعاً"
+    "check": "التماثل أولاً؛ قيم ذاتية موجبة؛ chol يفشل للمثال غير PD؛ لا نفترض أن أي covariance موجب قطعاً",
+    "practice": {
+      "question": "هل مصفوفة متماثلة بالضرورة موجبة التعريف؟",
+      "answer": "لا، لازم كل قيمها الذاتية موجبة."
+    }
   },
   "1.11": {
     "title": "Cholesky, LU, QR, SVD",
@@ -337,7 +413,11 @@
       }
     ],
     "application": "حل وتلخيص مصفوفة مؤشرات",
-    "check": "إعادة البناء مع permutation من factorization الحقيقي؛ SVD signs غير فريدة؛ لا مقارنة اتجاه singular vector حرفياً"
+    "check": "إعادة البناء مع permutation من factorization الحقيقي؛ SVD signs غير فريدة؛ لا مقارنة اتجاه singular vector حرفياً",
+    "practice": {
+      "question": "ليش SVD ما منقارن أعمدته بإشارات حرفية؟",
+      "answer": "تغيير إشارة متجهين متناظرين لا يغير إعادة تركيب A."
+    }
   },
   "1.12": {
     "title": "معايير المصفوفات وحساب المشتقات",
@@ -354,7 +434,11 @@
       }
     ],
     "application": "حساسية دالة التكلفة والتقريب المحلي",
-    "check": "Frobenius وspectral و1 و∞؛ تدرج x^T A x يساوي (A+A^T)x؛ تسامح عددي"
+    "check": "Frobenius وspectral و1 و∞؛ تدرج x^T A x يساوي (A+A^T)x؛ تسامح عددي",
+    "practice": {
+      "question": "كيف نختبر التدرج العددي لدالة تربيعية؟",
+      "answer": "نقارنه بـ(A+A^T)x."
+    }
   },
   "1.13": {
     "title": "Kronecker وHadamard",
@@ -371,7 +455,11 @@
       }
     ],
     "application": "توسيع مصفوفة القطاعات عبر السنوات",
-    "check": "الأبعاد والضرب العنصري صحيحان"
+    "check": "الأبعاد والضرب العنصري صحيحان",
+    "practice": {
+      "question": "ما أبعاد kronecker لمصفوفتين 2×2؟",
+      "answer": "4×4."
+    }
   },
   "2.0": {
     "title": "التوزيعات والتوابع الإحصائية",
@@ -388,7 +476,11 @@
       }
     ],
     "application": "عدم يقين النمو والطلب",
-    "check": "تغطية كل التوابع الـ15 الأصلية؛ inverse CDF بعيداً عن الأطراف؛ F upper tail بلا 1-pf؛ التمييز بين sample quantile وtheoretical quantile"
+    "check": "تغطية كل التوابع الـ15 الأصلية؛ inverse CDF بعيداً عن الأطراف؛ F upper tail بلا 1-pf؛ التمييز بين sample quantile وtheoretical quantile",
+    "practice": {
+      "question": "أي تابع يعطي احتمال F أكبر من قيمة؟",
+      "answer": "pf(value,df1,df2,lower.tail=FALSE)."
+    }
   },
   "2.1": {
     "title": "الانحدار المتعدد OLS وMLE الغاوسي",
@@ -405,7 +497,11 @@
       }
     ],
     "application": "محددات الطلب مع السعر والدخل",
-    "check": "مقارنة مع lm.fit؛ التفريق RSS/n وRSS/(n-k)"
+    "check": "مقارنة مع lm.fit؛ التفريق RSS/n وRSS/(n-k)",
+    "practice": {
+      "question": "هل تقدير التباين Gaussian MLE يقسم RSS على n−k؟",
+      "answer": "لا، على n؛ التقدير غير المتحيز يقسم على n−k."
+    }
   },
   "2.2": {
     "title": "الاستدلال ومجالات الثقة والاختبارات",
@@ -422,7 +518,11 @@
       }
     ],
     "application": "هل أثر السعر مختلف عن الصفر؟",
-    "check": "overall F-test وsequential Type-I ANOVA تتغير بإعادة ترتيب المتغيرات؛ تفسير CI وp دون افتراض احتمال صحة H0"
+    "check": "overall F-test وsequential Type-I ANOVA تتغير بإعادة ترتيب المتغيرات؛ تفسير CI وp دون افتراض احتمال صحة H0",
+    "practice": {
+      "question": "هل p=0.03 يعني احتمال صحة H0 هو 3%؟",
+      "answer": "لا؛ هو احتمال نتيجة على الأقل بهذا التطرف تحت H0 وافتراضات الاختبار."
+    }
   },
   "2.3": {
     "title": "VIF والبواقي والتباين",
@@ -439,7 +539,11 @@
       }
     ],
     "application": "تشخيص نموذج الاستهلاك",
-    "check": "الرسوم تربط بأخطاء افتراضات النموذج"
+    "check": "الرسوم تربط بأخطاء افتراضات النموذج",
+    "practice": {
+      "question": "هل VIF العالي دليل لوحده أن التنبؤ سيئ؟",
+      "answer": "لا، يدل على تضخم تباين المعاملات بسبب multicollinearity."
+    }
   },
   "2.4": {
     "title": "AIC, BIC واختيار النموذج",
@@ -456,7 +560,11 @@
       }
     ],
     "application": "مقارنة نماذج الطلب",
-    "check": "المقارنة على نفس observations؛ AIC(lm) وextractAIC قد يختلفان بثابت؛ لا خلط selection/test أو تفسير post-selection p كأنها مسبقة"
+    "check": "المقارنة على نفس observations؛ AIC(lm) وextractAIC قد يختلفان بثابت؛ لا خلط selection/test أو تفسير post-selection p كأنها مسبقة",
+    "practice": {
+      "question": "ليش نقارن AIC لنفس observations؟",
+      "answer": "حتى نموذج الاحتمال ومجموعة البيانات يكونا قابلين للمقارنة."
+    }
   },
   "2.5a": {
     "title": "WLS",
@@ -473,7 +581,11 @@
       }
     ],
     "application": "خطأ متزايد مع حجم المتجر",
-    "check": "الأوزان موجبة ومقلوب التباين عندما تكون معلومة؛ لا خلطها مع تكرار الملاحظات"
+    "check": "الأوزان موجبة ومقلوب التباين عندما تكون معلومة؛ لا خلطها مع تكرار الملاحظات",
+    "practice": {
+      "question": "إذا تباين الخطأ معروف ويزيد 4 مرات، شو وزنها النسبي؟",
+      "answer": "ربع الوزن، إذا الأوزان مقلوب التباين."
+    }
   },
   "2.5b": {
     "title": "GLS",
@@ -490,7 +602,11 @@
       }
     ],
     "application": "بواقي مرتبطة زمنياً",
-    "check": "ترتيب الوقت داخل المجموعة؛ معامل AR(1) قابل للتقدير؛ بيانات OLS وGLS نفسها؛ المقارنة بين fixed effects بـML لا REML"
+    "check": "ترتيب الوقت داخل المجموعة؛ معامل AR(1) قابل للتقدير؛ بيانات OLS وGLS نفسها؛ المقارنة بين fixed effects بـML لا REML",
+    "practice": {
+      "question": "ماذا يعني AR(1) للبواقي؟",
+      "answer": "الخطأ يرتبط بالخطأ في الفترة السابقة؛ GLS يتناول البنية."
+    }
   },
   "2.5c": {
     "title": "GLM واللوجستي",
@@ -507,7 +623,11 @@
       }
     ],
     "application": "احتمال شراء سلعة أو تعثر",
-    "check": "الاحتمال بين 0 و1؛ لا تفسر log-odds كنقطة مئوية"
+    "check": "الاحتمال بين 0 و1؛ لا تفسر log-odds كنقطة مئوية",
+    "practice": {
+      "question": "هل معامل glm binomial هو تغير مباشر بالاحتمال؟",
+      "answer": "لا، log-odds؛ exp(coef) نسبة odds."
+    }
   },
   "2.5d": {
     "title": "Linear mixed-effects",
@@ -524,7 +644,11 @@
       }
     ],
     "application": "اختلاف مستويات الفروع/البلدان",
-    "check": "random intercept منفصل عن fixed effect؛ تفسير shrinkage؛ التحقق من convergence وعدم مقارنة REML بين fixed effects مختلفة"
+    "check": "random intercept منفصل عن fixed effect؛ تفسير shrinkage؛ التحقق من convergence وعدم مقارنة REML بين fixed effects مختلفة",
+    "practice": {
+      "question": "شو هو random intercept؟",
+      "answer": "اختلاف مستوى كل مجموعة عن المقطع العام مع تجميع جزئي."
+    }
   },
   "2.6": {
     "title": "Bayesian linear regression: exact Normal–Inverse-Gamma",
@@ -541,7 +665,11 @@
       }
     ],
     "application": "تحديث التوقعات السابقة لنمو الطلب",
-    "check": "β|σ²~N(m₀,σ²V₀), σ²~IG(a₀,b₀)؛ mn/Vn/an/bn ومجالات Student-t وmean إذا an>1؛ تحقق analytic vs Monte Carlo تحت prior نفسه"
+    "check": "β|σ²~N(m₀,σ²V₀), σ²~IG(a₀,b₀)؛ mn/Vn/an/bn ومجالات Student-t وmean إذا an>1؛ تحقق analytic vs Monte Carlo تحت prior نفسه",
+    "practice": {
+      "question": "هل prior β المقيّد بـσ² نفسه الـNormal المستقل في MCMCregress؟",
+      "answer": "لا، الصيغ والـjoint prior بيختلفوا."
+    }
   },
   "3.1": {
     "title": "Random vectors, covariance, Mahalanobis",
@@ -558,7 +686,11 @@
       }
     ],
     "application": "مؤشرات دخل وتضخم وبطالة مترابطة",
-    "check": "mahalanobis() يعيد المسافة المربعة D²؛ covariance sample denominator n-1؛ كشف covariance singular"
+    "check": "mahalanobis() يعيد المسافة المربعة D²؛ covariance sample denominator n-1؛ كشف covariance singular",
+    "practice": {
+      "question": "mahalanobis() بيرجع D ولا D²؟",
+      "answer": "D²؛ الجذر يعطي D."
+    }
   },
   "3.2": {
     "title": "Wishart, Multinomial, Dirichlet",
@@ -575,7 +707,11 @@
       }
     ],
     "application": "توزيع حصص الإنفاق وعدم يقين التباين",
-    "check": "rWishart: E[W]=dfΣ؛ rmultinom: مجموع الأعمدة n؛ Dirichlet: مجموع الصفوف 1؛ تحقق orientation"
+    "check": "rWishart: E[W]=dfΣ؛ rmultinom: مجموع الأعمدة n؛ Dirichlet: مجموع الصفوف 1؛ تحقق orientation",
+    "practice": {
+      "question": "شو مجموع حصص Dirichlet؟",
+      "answer": "1 لكل draw؛ multinomial مجموع أعداده n."
+    }
   },
   "4.1": {
     "title": "Conjugate Beta–Binomial",
@@ -592,7 +728,11 @@
       }
     ],
     "application": "احتمال الاستجابة لعرض ترويجي",
-    "check": "posterior Beta(a+x,b+n-x)"
+    "check": "posterior Beta(a+x,b+n-x)",
+    "practice": {
+      "question": "Beta(2,2) وبعد 14 نجاح من20، شو posterior؟",
+      "answer": "Beta(16,8)."
+    }
   },
   "4.2": {
     "title": "MCMC: Metropolis–Hastings وGibbs",
@@ -609,7 +749,11 @@
       }
     ],
     "application": "تقدير توزيع تأثير السعر",
-    "check": "MH normal mean مقابل posterior analytic؛ Gibbs mean/unknown variance عبر intercept-only MCMCregress؛ seed صريح منفصل لكل chain؛ trace/ESS/R-hat وتشخيص convergence"
+    "check": "MH normal mean مقابل posterior analytic؛ Gibbs mean/unknown variance عبر intercept-only MCMCregress؛ seed صريح منفصل لكل chain؛ trace/ESS/R-hat وتشخيص convergence",
+    "practice": {
+      "question": "هل عدد iterations كبير يضمن convergence؟",
+      "answer": "لا؛ نراجع السلاسل المستقلة وtrace/ESS/R-hat."
+    }
   },
   "4.3": {
     "title": "Bayesian regression: PPC, WAIC, LOO",
@@ -626,7 +770,11 @@
       }
     ],
     "application": "توزيع الطلب المتوقع ومقارنة نماذج",
-    "check": "prior β~N(b0,B0^-1) مستقل عن σ²؛ IG(c0/2,d0/2)؛ yrep/log_lik draw×observation؛ PPC mean/sd/max ليس p-value كلاسيكي؛ Pareto-k/WAIC warnings"
+    "check": "prior β~N(b0,B0^-1) مستقل عن σ²؛ IG(c0/2,d0/2)؛ yrep/log_lik draw×observation؛ PPC mean/sd/max ليس p-value كلاسيكي؛ Pareto-k/WAIC warnings",
+    "practice": {
+      "question": "شو شكل مصفوفة log-likelihood المطلوبة لـloo؟",
+      "answer": "draws بالصفوف والمشاهدات بالأعمدة."
+    }
   },
   "5.1": {
     "title": "العرض والطلب والتوازن",
@@ -643,7 +791,11 @@
       }
     ],
     "application": "Qd=100−2P, Qs=20+2P",
-    "check": "P*=20, Q*=60؛ مجال [0,50]، bracket بلا sign change يرفض، الحد الاقتصادي للكمية غير السالبة"
+    "check": "P*=20, Q*=60؛ مجال [0,50]، bracket بلا sign change يرفض، الحد الاقتصادي للكمية غير السالبة",
+    "practice": {
+      "question": "لو السعر 10 بالمثال، هل في فائض عرض أو طلب؟",
+      "answer": "فائض طلب 40: Qd=80 وQs=40."
+    }
   },
   "5.2": {
     "title": "مرونة الطلب والعرض وفائض المستهلك والمنتج",
@@ -660,7 +812,11 @@
       }
     ],
     "application": "تغير السعر وتأثيره على الكمية والرفاه",
-    "check": "وحدات المرونة صحيحة، الفائض مساحات بين المنحنيات"
+    "check": "وحدات المرونة صحيحة، الفائض مساحات بين المنحنيات",
+    "practice": {
+      "question": "هل الميل وحده المرونة؟",
+      "answer": "لا، المرونة = dQ/dP × P/Q."
+    }
   },
   "5.3": {
     "title": "ضرائب ودعم وحدود سعرية",
@@ -677,7 +833,11 @@
       }
     ],
     "application": "وتد ضريبي وانتقال العبء وفقدان الرفاه",
-    "check": "Pc−Pp=tax؛ مثال tax=10: Pc=25, Pp=15, Q=50, DWL=50 (نفس السوق الخطي)؛ سقف/أرضية سعرية تشمل binding/nonbinding ونقص/فائض"
+    "check": "Pc−Pp=tax؛ مثال tax=10: Pc=25, Pp=15, Q=50, DWL=50 (نفس السوق الخطي)؛ سقف/أرضية سعرية تشمل binding/nonbinding ونقص/فائض",
+    "practice": {
+      "question": "إذا الضريبة 10 في مثالنا، شو Pc,Pp,Q؟",
+      "answer": "25، 15، 50، وخسارة رفاه 50."
+    }
   },
   "5.4": {
     "title": "منفعة المستهلك والإنتاج والتكلفة",
@@ -694,7 +854,11 @@
       }
     ],
     "application": "اختيار سلة مع قيد ميزانية وإنتاج بتكلفة دنيا",
-    "check": "constrOptim يبدأ strictly feasible؛ قيد ميزانية feasible، حدود عدم السلبية، corner solution عند تحقق شروطه"
+    "check": "constrOptim يبدأ strictly feasible؛ قيد ميزانية feasible، حدود عدم السلبية، corner solution عند تحقق شروطه",
+    "practice": {
+      "question": "كيف نتحقق من سلة المستهلك؟",
+      "answer": "المقادير موجبة والإنفاق لا يتجاوز الدخل، ونفحص الحل الأمثل والحدود."
+    }
   },
   "5.5": {
     "title": "Leontief Input–Output والنمو الاقتصادي",
@@ -711,7 +875,11 @@
       }
     ],
     "application": "صدمات الطلب على القطاعات وديناميكية رأس المال البسيطة",
-    "check": "تحقق spectral radius/feasibility؛ تفريق النمو الاسمي والحقيقي"
+    "check": "تحقق spectral radius/feasibility؛ تفريق النمو الاسمي والحقيقي",
+    "practice": {
+      "question": "ليش نتحقق من spectral radius في Leontief؟",
+      "answer": "شرط مهم لإنتاجية النموذج الخطي واستقرار الحل غير السالب في مثال المدخلات والمخرجات."
+    }
   },
   "6.1": {
     "title": "نماذج اقتصادية log-linear وlog-log",
@@ -728,7 +896,11 @@
       }
     ],
     "application": "مرونة دخل وأسعار مقدرة",
-    "check": "قيم log موجبة وتفسير المعامل حسب الصيغة"
+    "check": "قيم log موجبة وتفسير المعامل حسب الصيغة",
+    "practice": {
+      "question": "شو معنى معامل -0.8 بنموذج log-log؟",
+      "answer": "زيادة السعر 1% ترتبط تقريباً بنقص الطلب 0.8% عند تثبيت المتغيرات الأخرى."
+    }
   },
   "6.2": {
     "title": "Robust وHAC standard errors",
@@ -745,7 +917,11 @@
       }
     ],
     "application": "تباين غير ثابت وارتباط متسلسل",
-    "check": "HC لمشاهدات مستقلة بتباين غير ثابت؛ HAC عند dependence زمني مرتب؛ coef ثابت وVCOV يتغير؛ lag موثق"
+    "check": "HC لمشاهدات مستقلة بتباين غير ثابت؛ HAC عند dependence زمني مرتب؛ coef ثابت وVCOV يتغير؛ lag موثق",
+    "practice": {
+      "question": "هل HC3 يغير معاملات OLS؟",
+      "answer": "لا، يغير covariance والأخطاء المعيارية."
+    }
   },
   "6.3": {
     "title": "Dummy variables والتفاعلات",
@@ -762,7 +938,11 @@
       }
     ],
     "application": "اختلاف الطلب حسب البلد/الموسم",
-    "check": "reference group وتفسير التفاعل وعدم dummy trap"
+    "check": "reference group وتفسير التفاعل وعدم dummy trap",
+    "practice": {
+      "question": "كيف نفسر interaction price:region؟",
+      "answer": "فرق slope السعر مقارنة بالفئة المرجعية، لا فرق مستوى فقط."
+    }
   },
   "6.4": {
     "title": "Panel data: fixed/random effects",
@@ -779,7 +959,11 @@
       }
     ],
     "application": "بلدان وسنوات ومؤشرات اقتصادية",
-    "check": "المفتاح بلد/سنة فريد؛ تفسير within vs between"
+    "check": "المفتاح بلد/سنة فريد؛ تفسير within vs between",
+    "practice": {
+      "question": "شو معنى within fixed effects؟",
+      "answer": "استعمال تغيرات المتغيرات داخل كل مجموعة عبر الزمن؛ إزالة العوامل الثابتة لكل مجموعة."
+    }
   },
   "6.5": {
     "title": "Endogeneity وIV/2SLS",
@@ -796,7 +980,11 @@
       }
     ],
     "application": "تقدير أثر السعر عند تزامن العرض والطلب",
-    "check": "relevance وexclusion (الأخير ليس مثبتاً باختبار واحد)؛ first-stage/weak-IV diagnostics؛ لا ادعاء السببية آلياً"
+    "check": "relevance وexclusion (الأخير ليس مثبتاً باختبار واحد)؛ first-stage/weak-IV diagnostics؛ لا ادعاء السببية آلياً",
+    "practice": {
+      "question": "هل قوة first stage تثبت exclusion restriction؟",
+      "answer": "لا، هذه تحتاج حجة تصميم/نظرية وأدلة إضافية."
+    }
   },
   "6.6": {
     "title": "Difference-in-Differences",
@@ -813,7 +1001,11 @@
       }
     ],
     "application": "تغيير ضريبة/سياسة في مجموعتين",
-    "check": "مثال 2×2 ثم event-time إن كانت البيانات تسمح؛ pre-trends ليست إثبات parallel trends؛ لا TWFE بسيط مع staggered treatment غير متجانس"
+    "check": "مثال 2×2 ثم event-time إن كانت البيانات تسمح؛ pre-trends ليست إثبات parallel trends؛ لا TWFE بسيط مع staggered treatment غير متجانس",
+    "practice": {
+      "question": "هل DID قبل/بعد بمجموعة واحدة يساوي تصميمنا؟",
+      "answer": "لا؛ نحتاج تغير المجموعة الضابطة وافتراض parallel trends."
+    }
   },
   "7.1": {
     "title": "GDP وCPI والتضخم والبطالة وسعر الصرف",
@@ -830,7 +1022,11 @@
       }
     ],
     "application": "تحليل بيانات رسمية سنوية",
-    "check": "GDP الحقيقي/نموه، CPI level/Inflation rate، البطالة وتعريف العملة؛ السلاسل السنوية من WDI غير مناسبة لseasonal monthly؛ توثيق التاريخ والوحدة"
+    "check": "GDP الحقيقي/نموه، CPI level/Inflation rate، البطالة وتعريف العملة؛ السلاسل السنوية من WDI غير مناسبة لseasonal monthly؛ توثيق التاريخ والوحدة",
+    "practice": {
+      "question": "هل ممكن نعامل GDP بالدولار الحالي نفسه GDP الحقيقي؟",
+      "answer": "لا؛ الحقيقي ثابت الأسعار، والقيم والوحدات مختلفة."
+    }
   },
   "7.2": {
     "title": "ts، الاتجاه، الموسمية، معدلات النمو",
@@ -847,7 +1043,11 @@
       }
     ],
     "application": "استهلاك أو مؤشر أسعار شهري",
-    "check": "stl فقط لسلسلة موسمية منتظمة كافية؛ growth=100*(x_t/x_{t-1}-1)؛ نمو log ≈ النسبة للتغيرات الصغيرة"
+    "check": "stl فقط لسلسلة موسمية منتظمة كافية؛ growth=100*(x_t/x_{t-1}-1)؛ نمو log ≈ النسبة للتغيرات الصغيرة",
+    "practice": {
+      "question": "هل STL الموسمية تنطبق على البيانات السنوية نفسها؟",
+      "answer": "لا؛ تحتاج دورية موسمية مناسبة وبيانات منتظمة كافية."
+    }
   },
   "7.3": {
     "title": "Stationarity وADF وKPSS",
@@ -864,7 +1064,11 @@
       }
     ],
     "application": "GDP و التضخم والفرق الأول",
-    "check": "ADF H0 unit root وKPSS H0 stationarity؛ نوع deterministic term وlag موضحان؛ عدم تفسير عدم الرفض كإثبات"
+    "check": "ADF H0 unit root وKPSS H0 stationarity؛ نوع deterministic term وlag موضحان؛ عدم تفسير عدم الرفض كإثبات",
+    "practice": {
+      "question": "شو H0 في ADF وKPSS؟",
+      "answer": "ADF: unit root؛ KPSS: stationarity حول مستوى/اتجاه حسب الإعداد."
+    }
   },
   "7.4": {
     "title": "Baseline وExponential Smoothing",
@@ -881,7 +1085,11 @@
       }
     ],
     "application": "توقع مبيعات أو CPI",
-    "check": "المقارنة مع baseline على نفس horizon؛ seasonal عند ملاءمة التردد"
+    "check": "المقارنة مع baseline على نفس horizon؛ seasonal عند ملاءمة التردد",
+    "practice": {
+      "question": "ليش لازم seasonal naive؟",
+      "answer": "baseline يثبت إذا النموذج المتقدم أحسن من توقع بسيط لنفس الفترة من الدورة السابقة."
+    }
   },
   "7.5": {
     "title": "ARIMA وSARIMA",
@@ -898,7 +1106,11 @@
       }
     ],
     "application": "توقع مؤشر اقتصادي",
-    "check": "التشخيص والفترات؛ seasonal فقط مع بيانات ملائمة"
+    "check": "التشخيص والفترات؛ seasonal فقط مع بيانات ملائمة",
+    "practice": {
+      "question": "إذا اخترنا ARIMA باستعمال test، هل الاختبار مستقل؟",
+      "answer": "لا؛ الاختيار يجب أن يكون على train وvalidation فقط."
+    }
   },
   "7.6": {
     "title": "VAR وcointegration/VECM",
@@ -915,7 +1127,11 @@
       }
     ],
     "application": "نمو وتضخم وفائدة",
-    "check": "lag من train فقط؛ VAR مستقر للبيانات المناسبة، VECM فقط عند cointegration؛ sample adequacy؛ توقع جدول زمن مطابق"
+    "check": "lag من train فقط؛ VAR مستقر للبيانات المناسبة، VECM فقط عند cointegration؛ sample adequacy؛ توقع جدول زمن مطابق",
+    "practice": {
+      "question": "إذا سلسلتان كلتاهما I(1)، هل هما متكاملتان مشتركاً تلقائياً؟",
+      "answer": "لا؛ يجب اختبار علاقتهما الطويلة الأجل قبل VECM."
+    }
   },
   "7.7": {
     "title": "Backtesting وscenario forecasting",
@@ -932,7 +1148,11 @@
       }
     ],
     "application": "مقارنة ETS/ARIMA/VAR وسيناريوهات",
-    "check": "fit لكل origin على تاريخه فقط؛ نفس horizon والفترات؛ MAE/RMSE/MASE train-only scaling (denom=0 => NA موثق)؛ prediction interval coverage"
+    "check": "fit لكل origin على تاريخه فقط؛ نفس horizon والفترات؛ MAE/RMSE/MASE train-only scaling (denom=0 => NA موثق)؛ prediction interval coverage",
+    "practice": {
+      "question": "وين منحسب مقام MASE؟",
+      "answer": "من أخطاء baseline داخل التدريب فقط، not holdout."
+    }
   },
   "8.1": {
     "title": "مشروع سوق العرض والطلب",
@@ -949,7 +1169,11 @@
       }
     ],
     "application": "سوق افتراضي بضريبة ودعم وسيناريوهات",
-    "check": "التوازن، الآثار، وتوثيق الافتراضات"
+    "check": "التوازن، الآثار، وتوثيق الافتراضات",
+    "practice": {
+      "question": "ليش إجمالي الفائض الحكومي ينحسب مع CS وPS؟",
+      "answer": "حتى يُحسب انتقال الضريبة بدلاً من تفسيرها كلها كخسارة صافية."
+    }
   },
   "8.2": {
     "title": "مشروع اقتصاد قياسي",
@@ -966,7 +1190,11 @@
       }
     ],
     "application": "بيانات فعلية مفتوحة أو dataset موثقة",
-    "check": "EDA، فرضيات، نموذج بديل، تفسير وقيود، لا causal claims دون تصميم"
+    "check": "EDA، فرضيات، نموذج بديل، تفسير وقيود، لا causal claims دون تصميم",
+    "practice": {
+      "question": "هل نموذج WDI وصفي يثبت سبب البطالة؟",
+      "answer": "لا؛ عوامل زمنية وصدمات وسببية عكسية تحتاج تصميم استدلال إضافي."
+    }
   },
   "8.3": {
     "title": "مشروع توقع مؤشر اقتصادي",
@@ -983,6 +1211,10 @@
       }
     ],
     "application": "توقع GDP أو CPI (حسب التردد وتغطية السلسلة)",
-    "check": "تجميد cutoff وtest منهجي قبل الاختيار؛ rolling-origin داخل train/validation؛ naïve/seasonal baseline، intervals، مقارنة عادلة وتقرير محدوديات"
+    "check": "تجميد cutoff وtest منهجي قبل الاختيار؛ rolling-origin داخل train/validation؛ naïve/seasonal baseline، intervals، مقارنة عادلة وتقرير محدوديات",
+    "practice": {
+      "question": "ليش نتيجة التنبؤ الحقيقي مو مضمونة حتى لو backtest ممتاز؟",
+      "answer": "تغير النظام والصدمات المستقبلية وعدم اليقين. نعطي مقاييس وفترات توقع لا ضمان."
+    }
   }
 }

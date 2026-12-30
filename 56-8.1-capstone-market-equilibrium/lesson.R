@@ -2,7 +2,8 @@
 # Educational example: synthetic unless the lesson explicitly cites a data source.
 
 # @scene 1
-qd <- function(p) 100-2*p; qs <- function(p) 20+2*p
+qd <- function(p) 100-2*p
+ qs <- function(p) 20+2*p
 policies <- data.frame(tax=c(-10,0,10,20))
 policies$pc <- vapply(policies$tax,function(t) uniroot(function(p) qd(p)-qs(p-t),c(0,50))$root,numeric(1))
 policies$pp <- policies$pc-policies$tax

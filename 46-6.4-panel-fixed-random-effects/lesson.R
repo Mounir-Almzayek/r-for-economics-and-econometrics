@@ -15,5 +15,6 @@ stopifnot(abs(coef(fe)["x"]-2)<.15)
 
 # @scene 2
 print(plm::phtest(fe,re))
-barplot(c(FE=coef(fe)[["x"]],RE=coef(re)[["x"]]),col=c("#176FBA","#14816C"),ylab="Slope"); abline(h=2,lty=2)
+barplot(c(FE=coef(fe)[["x"]],RE=coef(re)[["x"]]),col=c("#176FBA","#14816C"),ylab="Slope")
+ abline(h=2,lty=2)
 stopifnot(all(is.finite(coef(fe))))

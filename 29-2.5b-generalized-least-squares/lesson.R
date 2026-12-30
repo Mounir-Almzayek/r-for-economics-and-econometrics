@@ -13,5 +13,8 @@ print(coef(gls$modelStruct$corStruct,unconstrained=FALSE))
 stopifnot(all(is.finite(coef(gls))),nobs(ols)==nobs(gls))
 
 # @scene 2
-par(mfrow=c(1,2)); acf(resid(ols),main="OLS residuals"); acf(resid(gls,type="normalized"),main="GLS normalized"); par(mfrow=c(1,1))
+par(mfrow=c(1,2))
+ acf(resid(ols),main="OLS residuals")
+ acf(resid(gls,type="normalized"),main="GLS normalized")
+ par(mfrow=c(1,1))
 print(c(OLS_lag1=acf(resid(ols),plot=FALSE)$acf[2],GLS_lag1=acf(resid(gls,type="normalized"),plot=FALSE)$acf[2]))

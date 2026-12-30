@@ -9,13 +9,16 @@ mh <- lapply(1:4,function(i) MCMCpack::MCMCmetrop1R(logpost,theta.init=c(i),burn
 chains <- coda::mcmc.list(mh)
 draws <- unlist(lapply(mh,as.numeric))
 exact <- (sum(y))/(length(y)+1/100)
-print(c(MH=mean(draws),analytic=exact)); print(coda::effectiveSize(chains)); print(coda::gelman.diag(chains,autoburnin=FALSE,multivariate=FALSE))
+print(c(MH=mean(draws),analytic=exact))
+ print(coda::effectiveSize(chains))
+ print(coda::gelman.diag(chains,autoburnin=FALSE,multivariate=FALSE))
 stopifnot(abs(mean(draws)-exact)<.15)
 plot(mh[[1]],main="Metropolis mean draws")
 
 # @scene 2
 gibbs <- lapply(1:4,function(i) MCMCpack::MCMCregress(y~1,b0=0,B0=.01,c0=4,d0=2,burnin=1000,mcmc=3000,seed=200+i,verbose=0))
 gchains <- coda::mcmc.list(gibbs)
-print(summary(gchains)$statistics); print(coda::gelman.diag(gchains,autoburnin=FALSE))
+print(summary(gchains)$statistics)
+ print(coda::gelman.diag(gchains,autoburnin=FALSE))
 stopifnot(all(is.finite(as.matrix(gibbs[[1]]))),all(coda::effectiveSize(gchains)>20))
 plot(gibbs[[1]],main="Gibbs posterior draws")

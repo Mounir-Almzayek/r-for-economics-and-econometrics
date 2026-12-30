@@ -1,0 +1,57 @@
+# Verification — R for Economics and Econometrics
+
+- 58 independent R scripts were run twice on R 4.5.3 (2026-03-11), Linux: **58 PASS, 0 WARN, 0 FAIL** in both runs.
+- The second run followed source formatting; parsed R expressions were unchanged in all 58 scripts. Scene outputs: 115 of 116 byte-identical across runs; lesson 2.4 prints an R formula environment address which varies by process. The displayed estimates and model-selection results remained unchanged.
+- 116 captured text outputs and 61 R-generated SVG figures. Each source file has a verified hash, including in the offline HTML payload. The strict builder rejects missing/stale execution artifacts.
+- Independent runner checks: process isolation, invalid lesson ID, deliberate failure detection. Prototype numerical checks passed.
+- WDI snapshot contains 156 annual observations (1985–2023) for Canada, Jordan, Türkiye and Syria; missing observations are represented explicitly. See `data/README.md` for sources, units and licensing.
+- Tested on Linux; the complete Windows execution has not yet been verified. No claim is made that every R/package version or OS reproduces byte-identical output.
+
+## Package versions in the tested environment
+
+| Package | Version |
+|---|---|
+| readr | 2.2.0 |
+| dplyr | 1.2.1 |
+| tidyr | 1.3.2 |
+| ggplot2 | 4.0.5 |
+| Matrix | 1.7.6 |
+| numDeriv | 2016.8.1.1 |
+| car | 3.1.5 |
+| nlme | 3.1.170 |
+| lmtest | 0.9.40 |
+| broom | 1.0.13 |
+| mvtnorm | 1.4.2 |
+| MCMCpack | 1.7.1 |
+| coda | 0.19.4.1 |
+| bayesplot | 1.17.0 |
+| loo | 2.10.1 |
+| sandwich | 3.1.3 |
+| plm | 2.6.7 |
+| fixest | 0.14.2 |
+| WDI | 2.8.0 |
+| urca | 1.3.4 |
+| forecast | 9.1.0 |
+| vars | 1.6.1 |
+| jsonlite | 2.1.0 |
+
+## Reproduction
+
+```
+Rscript setup.R --group all
+Rscript tests/test_runners.R
+Rscript tests/test_prototypes.R
+Rscript run_all.R
+Rscript tools/build_lab.R
+python3 tests/test_lab.py
+```
+
+Browser suite requires Playwright and Chromium (set `CHROMIUM_PATH` if using a system installation). Student use of the HTML requires neither R nor Python. Execution outputs reside in ignored `results/`, rather than cluttering the course with generated artifacts.
+
+## Offline browser verification
+
+- Four screen sizes: 390×844, 768×1024, 1366×768 and 1920×1080.
+- 464 scene checks (all 116 scenes × four widths), 244 successful chart decodes; zero browser errors and no horizontal page overflow.
+- Checked search and index navigation, line stepping, hidden practice answer, source view and download hash, and the three observed R market-price scenarios (10, 20, 30). External network requests were blocked during the tests.
+- Visual comparison with the original lab: same navy header and R mark, Arabic type assets, right-side visual and left-side dark source panel, green result console and blue interpretation card; responsive one-column mobile layout. The economic content uses new recorded plots and lesson-specific explanations, rather than copying the old curriculum's graph widgets.
+- Final HTML SHA-256: `71201cd2ed19d82c29150e0acc3afb711c2afea77f5a37ff49e570a37f7a1e4c`.

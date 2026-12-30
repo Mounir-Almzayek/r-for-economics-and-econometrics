@@ -7,12 +7,15 @@ vars <- c("iso2c","year","gdp_growth","inflation","unemployment")
 d <- raw[complete.cases(raw[vars]),vars]
 d <- d[order(d$iso2c,d$year),]
 cat("Rows before:",nrow(raw),"after:",nrow(d),"\n")
-print(summary(d)); stopifnot(nrow(d)>50,!anyDuplicated(d[c("iso2c","year")]))
+print(summary(d))
+ stopifnot(nrow(d)>50,!anyDuplicated(d[c("iso2c","year")]))
 fit <- fixest::feols(unemployment~gdp_growth+inflation|iso2c,data=d,vcov="hetero")
 print(fixest::coeftable(fit))
 
 # @scene 2
 alternative <- fixest::feols(unemployment~gdp_growth|iso2c,data=d,vcov="hetero")
-print(AIC(fit,alternative)); print(c(observations_full=nobs(fit),observations_small=nobs(alternative)))
+print(AIC(fit,alternative))
+ print(c(observations_full=nobs(fit),observations_small=nobs(alternative)))
 stopifnot(nobs(fit)==nobs(alternative))
-plot(fitted(fit),d$unemployment,pch=19,col="#176FBA",xlab="Fitted unemployment (%)",ylab="Observed unemployment (%)"); abline(0,1,lty=2)
+plot(fitted(fit),d$unemployment,pch=19,col="#176FBA",xlab="Fitted unemployment (%)",ylab="Observed unemployment (%)")
+ abline(0,1,lty=2)

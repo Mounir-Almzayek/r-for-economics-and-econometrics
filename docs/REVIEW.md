@@ -51,3 +51,5 @@ Reviewed all 25 pinned old lesson.R files, project runners, README and teaching 
 
 ## Review boundary
 Static plan and original source verification completed. New R programs, package compatibility and HTML acceptance remain implementation gates.
+
+**Implementation update:** the R execution and offline browser gates passed. See [VERIFICATION.md](VERIFICATION.md) for the actual test evidence and limits.

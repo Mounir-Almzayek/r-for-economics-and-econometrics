@@ -2,10 +2,15 @@
 # Educational example: synthetic unless the lesson explicitly cites a data source.
 
 # @scene 1
-qd <- function(p) 100-2*p; qs <- function(p) 20+2*p
-p0 <- 20; q0 <- 60; tax <- 10
+qd <- function(p) 100-2*p
+ qs <- function(p) 20+2*p
+p0 <- 20
+ q0 <- 60
+ tax <- 10
 pc <- uniroot(function(p) qd(p)-qs(p-tax),interval=c(tax,50))$root
-pp <- pc-tax; q <- qd(pc); dwl <- .5*tax*(q0-q)
+pp <- pc-tax
+ q <- qd(pc)
+ dwl <- .5*tax*(q0-q)
 print(c(consumer_price=pc,producer_price=pp,quantity=q,tax_revenue=tax*q,deadweight_loss=dwl))
 stopifnot(max(abs(c(pc,pp,q,dwl)-c(25,15,50,50)))<1e-8)
 

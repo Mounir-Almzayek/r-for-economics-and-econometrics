@@ -39,6 +39,7 @@ tryCatch({
  for(i in seq_along(marks)) record(lines[seq.int(marks[i]+1L,ends[i])],i)
  writeLines(warnings,file.path(dest,"warnings.txt"),useBytes=TRUE)
  writeLines(capture.output(sessionInfo()),file.path(dest,"session.txt"),useBytes=TRUE)
+ writeLines(unname(tools::md5sum(script)),file.path(dest,"source.md5"))
  cat("PASS lesson",basename(dirname(script)),"\n")
 },error=function(e) {
  writeLines(conditionMessage(e),file.path(dest,"error.txt"),useBytes=TRUE)

@@ -6,3 +6,6 @@ results/
 __pycache__/
 *.pyc
 .Renviron
+
+.env-tools/
+Rplots.pdf

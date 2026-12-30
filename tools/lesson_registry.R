@@ -22,7 +22,7 @@ execute_lesson <- function(path,out_root,capture_script) {
  dir.create(dest,recursive=TRUE,showWarnings=FALSE)
  dest <- normalizePath(dest,mustWork=TRUE)
  # Clear only prior runner-generated files for this lesson, not other user files.
- stale <- list.files(dest,pattern="^(scene-[0-9]+\\\\.(txt|svg|png)|stdout\\\\.txt|stderr\\\\.txt|warnings\\\\.txt|error\\\\.txt|session\\\\.txt)$",full.names=TRUE)
+ stale <- list.files(dest,pattern="^(scene-[0-9]+[.](txt|svg|png)|stdout[.]txt|stderr[.]txt|warnings[.]txt|error[.]txt|session[.]txt|source[.]md5)$",full.names=TRUE)
  if(length(stale)) unlink(stale)
  stdout <- file.path(dest,"stdout.txt")
  stderr <- file.path(dest,"stderr.txt")
