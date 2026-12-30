@@ -63,13 +63,44 @@ button.small{color:#006758;background:#e8f7f3;border:1px solid #bee8df;font-weig
 .state-table{margin-top:5px}.no-chart{direction:rtl;font-size:.86em;white-space:pre-wrap}
 @media(min-width:851px) and (max-height:820px){.header-inner{padding-block:6px}.wrap{padding-top:10px}.intro{margin-bottom:14px}.intro h1{font-size:28px}.panel{padding:11px 15px}.codebox{max-height:29vh}.figure img{max-height:34vh}.scene-nav{margin-top:9px}}
 @media(max-width:850px){.header-inner,.wrap{padding-inline:4vw}.header-inner{padding-block:7px}.header-status{display:none}.brand{font-size:.92em}.logo{width:37px;font-size:25px;line-height:37px}.panel{padding:13px}.intro h1{font-size:26px}.index-list{grid-template-columns:1fr}.figure img{max-height:38vh}.codebox{max-height:none}.code-shell .output{max-height:220px}.intro{margin-bottom:13px}}
+/* Full-file reading: the original lab's source/explanation pairing. */
+#fullDialog{width:min(1360px,97vw);height:94dvh;max-height:94dvh;padding:0;scrollbar-gutter:stable;overflow:auto}
+#fullDialog .reading-head{position:sticky;z-index:2;top:0;background:#fff;display:flex;align-items:center;gap:8px;padding:12px 17px;border-bottom:1px solid #d5e0ec;box-shadow:0 2px 6px #152b4510}
+.reading-selects{display:flex;gap:8px;align-items:center;min-width:0;flex:1}
+.reading-selects select{min-width:0;width:auto;max-width:50%;flex:0 1 auto;font-size:15px;min-height:40px;color:#173458;background:#f3f7fc;border-color:#ccd9e7;padding:6px 10px}
+#closeFull{white-space:nowrap;font-size:15px;min-height:40px}
+#wholeFile{padding:18px 36px 26px;font-size:clamp(17px,1.36vw,21px);line-height:1.75}
+#wholeFile h2{font-size:1.38em;margin:4px 0;color:#16395e}
+#wholeFile h3{font-size:1.09em;margin:3px 0;color:#11385c}
+#wholeFile p{margin:4px 0 10px;overflow-wrap:anywhere}
+#wholeFile small{font-size:.83em;color:#206357}
+#wholeFile .readIntro{max-width:980px;color:#385675}
+#wholeFile .readTools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:9px 0 16px}
+#wholeFile .readTools button{font-size:15px;min-height:40px;padding:5px 11px}
+#wholeFile .readTools a{font-size:15px;color:#215381}
+#fullDialog .readRow{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:22px;padding:20px 0;align-items:start;border-top:1px solid #cfdae7;direction:ltr;scroll-margin-top:84px}
+#fullDialog .readRow>div{direction:rtl;min-width:0}
+#fullDialog .readRow:focus{outline:2px solid #b1c9ee;outline-offset:3px;background:#f7faff}
+#fullDialog .readRow .codebox{max-height:none;overflow:visible;border-radius:12px;padding:12px 0;direction:ltr;text-align:left;min-width:0}
+#fullDialog .code-line{font-size:clamp(14px,1.15vw,18px);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}
+#fullDialog .code-line .ln{flex:0 0 2.8em;padding-right:.7em}
+#fullDialog .readRow .codebox .active{background:#254674;border-left-color:#6be4c7}
+#fullDialog .readEvidence{direction:rtl;background:#f5faf8;border:1px solid #cfe7df;padding:10px 12px;border-radius:9px;margin:9px 0 0;font-size:.86em;min-width:0}
+#fullDialog .readEvidence summary{color:#08796f}
+#fullDialog .readEvidence pre{background:#e8f7f0;color:#0b594a;border:0;border-radius:8px;padding:10px 12px;max-height:260px;overflow:auto;font:14px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;margin:7px 0}
+#fullDialog .readEvidence img{max-width:100%;width:100%;height:auto;max-height:420px;object-fit:contain;display:block;margin:8px auto;background:#fff;border-radius:7px}
+#fullDialog .readEnd{background:#edf4ff;border:1px solid #d2e0f3;border-radius:12px;padding:12px 16px;margin-top:12px}
+#fullDialog .readEnd summary{color:#234fce}
+#fullDialog .readBody bdi,#fullDialog .readIntro bdi,#fullMeta bdi,#fullDialog .readRow small bdi{color:#234fce}
+#fullDialog .r-keyword{color:#ffc86b}#fullDialog .r-call{color:#78e6d0}#fullDialog .r-number{color:#b4ccf8}#fullDialog .r-string{color:#9fe0bb}#fullDialog .r-comment{color:#a7bad5}
+@media(max-width:850px){#fullDialog{width:96vw;height:94dvh}#fullDialog .reading-head{padding:8px 10px;align-items:flex-start}#fullDialog .reading-selects{display:grid;grid-template-columns:minmax(0,1fr)}#fullDialog .reading-selects select{width:100%;max-width:100%;font-size:14px;min-height:38px}#wholeFile{padding:13px 15px 20px;font-size:17px}#fullDialog .readRow{grid-template-columns:minmax(0,1fr);gap:10px;padding:15px 0;scroll-margin-top:110px}#fullDialog .code-line{font-size:14px}}
 </style><!--__FONT_LICENSE__-->
 </head>
 <body>
 <header><div class="header-inner"><div class="brand"><span class="logo">R</span><strong>مختبر البرمجة · الاقتصاد</strong></div><span class="header-status" id="count"></span><button id="openIndex">الفهرس</button><details class="tools-menu" id="tools"><summary aria-label="أدوات">⋯</summary><div class="menu-items"><button id="copy">نسخ الكود</button><button id="download">تنزيل lesson.R</button></div></details></div><div class="top-meter"><span></span></div></header><dialog class="index-dialog" id="indexDialog"><div class="index-top"><h2>فهرس الدروس</h2><button id="closeIndex">إغلاق</button></div><label for="indexSearch" class="sr">ابحث عن درس</label><input id="indexSearch" type="search" placeholder="ابحث عن مفهوم أو رقم الدرس"><div class="index-list" id="indexList"></div></dialog>
 <div class="wrap"><div class="intro"><div><div class="eyebrow" id="breadcrumb">مختبر تفاعلي يعمل بلا إنترنت</div><h1 id="question">جارٍ تجهيز المشاهد</h1><p id="context"></p><div class="progress" role="progressbar" aria-label="تقدّم الدروس" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div><span class="badge" id="verified"></span></div>
 <main id="lab" class="hide">
-<aside class="panel code-panel"><div class="panel-head"><h2>الكود الأصلي</h2><button class="small" id="openFull">شرح الملف كاملاً</button></div><div class="code-shell"><div class="code-meta" id="sourceLabel"></div><div class="codebox" id="code" aria-label="مصدر المشهد"></div><p class="resultLabel">مخرجات تشغيل R الحقيقي</p><pre class="output" id="output" tabindex="0"></pre></div><p class="line-note" id="lineNote"></p><div id="warning" class="warning hide"></div><div class="code-actions"><button id="stepLine">شرح الكود خطوة بخطوة</button><span class="label" id="focusLabel"></span></div><details class="practice" id="practice"><summary>اختبر فهمك: <span id="practiceQ"></span></summary><p id="practiceA"></p></details></aside><dialog class="index-dialog" id="fullDialog" style="width:min(1140px,95vw)"><div class="index-top"><h2 id="fullTitle">شرح الملف كاملاً</h2><button id="closeFull">إغلاق</button></div><div class="codebox" id="fullCode" style="max-height:70vh"></div></dialog>
+<aside class="panel code-panel"><div class="panel-head"><h2>الكود الأصلي</h2><button class="small" id="openFull">شرح الملف كاملاً</button></div><div class="code-shell"><div class="code-meta" id="sourceLabel"></div><div class="codebox" id="code" aria-label="مصدر المشهد"></div><p class="resultLabel">مخرجات تشغيل R الحقيقي</p><pre class="output" id="output" tabindex="0"></pre></div><p class="line-note" id="lineNote"></p><div id="warning" class="warning hide"></div><div class="code-actions"><button id="stepLine">شرح الكود خطوة بخطوة</button><span class="label" id="focusLabel"></span></div><details class="practice" id="practice"><summary>اختبر فهمك: <span id="practiceQ"></span></summary><p id="practiceA"></p></details></aside><dialog class="index-dialog" id="fullDialog" dir="rtl" aria-labelledby="fullTitle"><div class="reading-head"><div class="reading-selects"><label for="readLessonSelect" class="sr">اختر الدرس</label><select id="readLessonSelect"></select><label for="readJumpSelect" class="sr">انتقل إلى أسطر</label><select id="readJumpSelect"></select></div><button id="closeFull">إغلاق ×</button></div><div id="wholeFile"><small id="fullMeta"></small><h2 id="fullTitle">شرح الملف كاملاً</h2><p class="readIntro" id="fullIntro"></p><div class="readTools"><button id="readAnchor" class="small">سطر المشهد</button><button id="fullCopy">نسخ الكود</button><button id="fullDownload">تنزيل المصدر</button><a id="fullGithub" dir="ltr" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><div id="fullCode"></div><details class="readEnd"><summary>اختبر فهمك بعد قراءة الملف: <span id="fullPracticeQ"></span></summary><p id="fullPracticeA"></p></details></div></dialog>
 <section class="panel visual-panel"><div class="panel-head"><h2>المثال والنتيجة</h2><span class="label" id="figureLabel"></span></div><figure class="figure" id="figure" aria-label="رسم ناتج عن R" style="margin:0"><img id="chart" class="hide" alt=""><div id="nochart" class="no-chart"></div></figure>
 <div id="scenario" class="scenario hide"><div class="slider"><label for="scenarioSelect">سعر السوق</label><input id="scenarioSelect" type="range" min="0" max="2" step="1" value="1"><output id="scenarioValue" for="scenarioSelect"></output></div><div id="scenarioBars"></div><p id="scenarioCaption" aria-live="polite"></p></div>
 <div class="explain"><strong>كيف منفسّرها اقتصادياً؟</strong><p id="explain"></p></div></section>
@@ -79,7 +110,7 @@ button.small{color:#006758;background:#e8f7f3;border:1px solid #bee8df;font-weig
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let course, lessonIndex=0,sceneIndex=0,focusLine=0,chartURL=null;
+let course, lessonIndex=0,sceneIndex=0,focusLine=0,chartURL=null,fullLessonIndex=0,fullChartURLs=[];
 function text(id,v){$(id).textContent=v;}
 
 function codeLines(target,code,start,active){const frag=document.createDocumentFragment();code.split("\n").forEach((line,i)=>{const div=document.createElement("div");div.className="code-line"+(line.trim().startsWith("#")?" comment":"")+(active&&i===focusLine?" active":"");const n=document.createElement("span");n.className="ln";n.textContent=start+i;const s=document.createElement("span");s.className="text";s.textContent=line;div.append(n,s);if(active&&line.trim()){div.tabIndex=0;div.setAttribute("role","button");div.setAttribute("aria-label","السطر "+(start+i));div.onclick=()=>selectLine(i);div.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectLine(i)}};}frag.append(div);});target.replaceChildren(frag);}
@@ -90,7 +121,7 @@ function updateScenario(scene){const sel=$("scenarioSelect"),p=scene.scenarios[N
 function render(){const lesson=course.lessons[lessonIndex],scene=lesson.scenes[sceneIndex];focusLine=0;text("count",lesson.title+"　/　الدرس "+(lessonIndex+1)+" من "+course.lessons.length);
 text("breadcrumb",lesson.id+" · "+lesson.title);text("question",scene.question);text("context",lesson.application);
 text("verified",lesson.status==="PASS"?"نتائج R مؤكدة":lesson.status==="WARN"?"R نفّذ مع تحذير":"لم يُختبر بعد");$("verified").classList.toggle("warn",lesson.status!=="PASS");
-text("sourceLabel","lesson.R · "+String(lesson.number).padStart(2,"0")+" / "+scene.start+"–"+scene.end);codeLines($("code"),scene.code,scene.start,true);codeLines($("fullCode"),lesson.source,1,false);text("fullTitle",lesson.id+" · "+lesson.title);text("lineNote",describeLine(scene.code.split("\n")[0]));text("focusLabel","السطر "+scene.start+" من الكود");
+text("sourceLabel","lesson.R · "+String(lesson.number).padStart(2,"0")+" / "+scene.start+"–"+scene.end);codeLines($("code"),scene.code,scene.start,true);text("lineNote",describeLine(scene.code.split("\n")[0]));text("focusLabel","السطر "+scene.start+" من الكود");
 text("output",scene.output|| (lesson.status==="UNVERIFIED"?"المخرجات غير متاحة حتى يُختبر الدرس.":"لا مخرجات مطبوعة في هذا المشهد."));
 $("warning").classList.toggle("hide",!lesson.warnings);text("warning",lesson.warnings||"");
 if(chartURL){URL.revokeObjectURL(chartURL);chartURL=null;}if(scene.svg)chartURL=URL.createObjectURL(new Blob([scene.svg],{type:"image/svg+xml"}));const visual=chartURL||scene.image;$("chart").classList.toggle("hide",!visual);$("nochart").classList.toggle("hide",!!visual);
@@ -101,12 +132,69 @@ text("sceneNum","مشهد "+(sceneIndex+1)+" من "+lesson.scenes.length+" · د
 const pct=Math.round((lessonIndex+1)/course.lessons.length*100);document.querySelector(".progress").setAttribute("aria-valuenow",pct);document.querySelector(".progress span").style.width=pct+"%";document.querySelector(".top-meter span").style.width=pct+"%";
 $("prev").disabled=lessonIndex===0&&sceneIndex===0;$("next").disabled=lessonIndex===course.lessons.length-1&&sceneIndex===lesson.scenes.length-1;}
 function move(step){let l=course.lessons[lessonIndex];if(step===1){if(sceneIndex+1<l.scenes.length)sceneIndex++;else if(lessonIndex+1<course.lessons.length){lessonIndex++;sceneIndex=0;}}else{if(sceneIndex>0)sceneIndex--;else if(lessonIndex>0){lessonIndex--;sceneIndex=course.lessons[lessonIndex].scenes.length-1;}}render();}
+function el(tag,klass,value){const n=document.createElement(tag);if(klass)n.className=klass;if(value!==undefined)n.textContent=value;return n;}
+function bilingual(node,value){
+ // Isolate whole Latin/math runs, not individual identifiers: qd(p)=100−2p must stay LTR.
+ const pattern=/[A-Za-z0-9._$%+\-−–×÷√πΛ'’*=/<>()[\]{},:;?!"\\^|& \t≈≤≥²³]+/g;let cursor=0;
+ for(const match of value.matchAll(pattern)){
+   node.append(document.createTextNode(value.slice(cursor,match.index)));
+   const raw=match[0],leading=raw.match(/^\s*/)[0],trailing=raw.match(/\s*$/)[0],body=raw.trim();
+   if(body&&/[A-Za-z0-9πΛ√]/.test(body)){node.append(document.createTextNode(leading));const token=el("bdi","",body);token.dir="ltr";node.append(token,document.createTextNode(trailing));}
+   else node.append(document.createTextNode(raw));
+   cursor=match.index+raw.length;
+ }
+ node.append(document.createTextNode(value.slice(cursor)));return node;
+}
+function colorR(node){
+ const value=node.textContent,pattern=/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[^\n]*|\b(?:function|if|else|for|in|while|repeat|next|break|TRUE|FALSE|NULL|NA|NA_real_|NaN|Inf)\b|\b[A-Za-z.][A-Za-z0-9_.]*(?=\s*\()|(?:\b\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?L?/g;let cursor=0;
+ const frag=document.createDocumentFragment();for(const match of value.matchAll(pattern)){frag.append(document.createTextNode(value.slice(cursor,match.index)));const t=match[0],klass=t.startsWith("#")?"comment":t.startsWith('"')||t.startsWith("'")?"string":/^\d|^\.\d/.test(t)?"number":/^(function|if|else|for|in|while|repeat|next|break|TRUE|FALSE|NULL|NA|NA_real_|NaN|Inf)$/.test(t)?"keyword":"call";frag.append(el("span","r-"+klass,t));cursor=match.index+t.length;}frag.append(document.createTextNode(value.slice(cursor)));node.replaceChildren(frag);
+}
+function rangeLabel(start,end){const label=el("small","","الأسطر ");const b=el("bdi","",start+"–"+end);b.dir="ltr";label.append(b);return label;}
+function clearReadCharts(){for(const url of fullChartURLs)URL.revokeObjectURL(url);fullChartURLs=[];}
+function readJump(end){const row=$("readRow"+end);if(row){row.focus({preventScroll:true});row.scrollIntoView({block:"start",behavior:"auto"});}}
+function buildReadEvidence(lesson,scene,index){
+ const details=el("details","readEvidence");details.dataset.scene=String(index);
+ details.append(el("summary","","مخرجات تشغيل R · المشهد "+(index+1)+" · "+scene.question));
+ details.append(el("p","",scene.explanation));
+ const output=el("pre","",scene.output||(lesson.status==="UNVERIFIED"?"المخرجات غير متاحة حتى يُختبر الدرس.":"لا مخرجات مطبوعة في هذا المشهد."));output.tabIndex=0;details.append(output);
+ if(scene.svg||scene.image){const img=el("img");img.alt="رسم R للمشهد: "+scene.question;img.loading="lazy";if(scene.svg){const url=URL.createObjectURL(new Blob([scene.svg],{type:"image/svg+xml"}));fullChartURLs.push(url);img.src=url}else img.src=scene.image;details.append(img)}
+ return details;
+}
+function renderReading(){
+ const lesson=course.lessons[fullLessonIndex],same=fullLessonIndex===lessonIndex,anchor=same?lesson.scenes[sceneIndex].start+focusLine:lesson.reading[0].start;
+ clearReadCharts();
+ $("fullMeta").replaceChildren(document.createTextNode("الدرس "),el("bdi","",lesson.id),document.createTextNode("　·　"),el("bdi","","lesson.R"),document.createTextNode("　·　"+lesson.reading.at(-1).end+" سطراً"));
+ text("fullTitle",lesson.title);$("fullIntro").replaceChildren(document.createTextNode("اقرأ من السطر الأول إلى الأخير، وشاهد وظيفة كل مقطع في المصدر. السطر الملوّن مرتبط بالمشهد المفتوح. لتشغيل الدرس من جذر المشروع استخدم "),el("bdi","","Rscript --vanilla run_lesson.R "+String(lesson.number).padStart(2,"0")),document.createTextNode(". النتائج والرسوم مسجّلة من تشغيل R الحقيقي."));
+ text("readAnchor",same?"سطر المشهد "+anchor:"أول أسطر الملف");text("fullCopy","نسخ الكود");
+ $("fullGithub").href="https://github.com/Mounir-Almzayek/r-for-economics-and-econometrics/blob/main/"+lesson.path;
+ $("readLessonSelect").replaceChildren(...course.lessons.map((l,i)=>{const o=el("option","",l.id+" · "+l.title);o.value=i;o.selected=i===fullLessonIndex;return o;}));
+ const placeholder=el("option","","انتقل إلى سطر أو تابع");placeholder.value="";
+ $("readJumpSelect").replaceChildren(placeholder,...lesson.reading.map(note=>{const o=el("option","",note.start+"–"+note.end+" · "+note.title);o.value=note.end;return o;}));
+ const frag=document.createDocumentFragment();
+ for(const note of lesson.reading){
+   const row=el("div","readRow");row.id="readRow"+note.end;row.dataset.start=note.start;row.dataset.end=note.end;row.tabIndex=-1;
+   const code=el("div","codebox");codeLines(code,note.source,note.start,false);code.setAttribute("dir","ltr");code.querySelectorAll(".code-line .text").forEach(colorR);
+   const activeLine=anchor-note.start;if(same&&activeLine>=0&&activeLine<code.children.length)code.children[activeLine].classList.add("active");
+   const noteBox=el("div","readNote");const label=rangeLabel(note.start,note.end);
+   noteBox.append(label,el("h3","",note.title),bilingual(el("p","readBody"),note.explanation));
+   lesson.scenes.forEach((scene,i)=>{if(scene.start+scene.code.split("\n").length-1>=note.start&&scene.start+scene.code.split("\n").length-1<=note.end)noteBox.append(buildReadEvidence(lesson,scene,i));});
+   row.append(code,noteBox);frag.append(row);
+ }
+ $("fullCode").replaceChildren(frag);
+ const focus=lesson.reading.find(note=>note.start<=anchor&&note.end>=anchor);
+ $("readAnchor").onclick=()=>readJump(focus.end);
+ text("fullPracticeQ",lesson.practice.question);text("fullPracticeA",lesson.practice.answer);$("wholeFile").querySelector(".readEnd").open=false;
+ $("fullDialog").scrollTop=0;
+}
+async function copyReading(){const code=course.lessons[fullLessonIndex].source;try{await navigator.clipboard.writeText(code)}catch{const t=el("textarea");t.value=code;$("fullDialog").append(t);t.select();document.execCommand("copy");t.remove()}text("fullCopy","تم النسخ");}
+function downloadReading(){const l=course.lessons[fullLessonIndex],a=el("a");a.href=URL.createObjectURL(new Blob([l.source],{type:"text/plain;charset=utf-8"}));a.download="lesson-"+l.number+".R";a.click();URL.revokeObjectURL(a.href);}
+
 async function init(){try{
 const bytes=Uint8Array.from(atob($("course-data").textContent.trim()),c=>c.charCodeAt(0));
 const json=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();course=JSON.parse(json);
 for(const f of course.fonts||[]){const compressed=Uint8Array.from(atob(f.gzip),c=>c.charCodeAt(0));const body=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();const font=new FontFace("PlexLab",body,{weight:f.weight});document.fonts.add(await font.load());}
 const makeIndex=()=>{const q=$("indexSearch").value.trim().toLowerCase();$("indexList").replaceChildren(...course.lessons.map((l,i)=>({l,i})).filter(({l})=>(l.id+" "+l.title+" "+l.slug).toLowerCase().includes(q)).map(({l,i})=>{const b=document.createElement("button");b.textContent=String(l.number).padStart(2,"0")+" · "+l.title;b.dataset.lessonIndex=i;b.setAttribute("aria-current",String(i===lessonIndex));b.onclick=()=>{lessonIndex=i;sceneIndex=0;$("indexDialog").close();render()};return b;}));};
-$("openIndex").onclick=()=>{$("indexSearch").value="";makeIndex();$("indexDialog").showModal();$("indexSearch").focus();};$("indexSearch").oninput=makeIndex;$("closeIndex").onclick=()=>$("indexDialog").close();$("openFull").onclick=()=>$("fullDialog").showModal();$("closeFull").onclick=()=>$("fullDialog").close();
+$("openIndex").onclick=()=>{$("indexSearch").value="";makeIndex();$("indexDialog").showModal();$("indexSearch").focus();};$("indexSearch").oninput=makeIndex;$("closeIndex").onclick=()=>$("indexDialog").close();$("openFull").onclick=()=>{fullLessonIndex=lessonIndex;$("fullDialog").showModal();renderReading()};$("closeFull").onclick=()=>$("fullDialog").close();$("fullDialog").addEventListener("close",clearReadCharts);$("readLessonSelect").onchange=()=>{fullLessonIndex=Number($("readLessonSelect").value);renderReading()};$("readJumpSelect").onchange=()=>{if($("readJumpSelect").value)readJump(Number($("readJumpSelect").value));$("readJumpSelect").selectedIndex=0};$("fullCopy").onclick=copyReading;$("fullDownload").onclick=downloadReading;
 text("verificationFooter",course.partial?"هذه معاينة غير مكتملة.":"تم التحقق من مخرجات "+course.verifiedCount+"/58 درساً.");
 $("lab").classList.remove("hide");$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);$("stepLine").onclick=()=>{const s=course.lessons[lessonIndex].scenes[sceneIndex],ls=s.code.split("\n");let next=(focusLine+1)%ls.length;while(!ls[next].trim()&&next!==focusLine)next=(next+1)%ls.length;selectLine(next)};
 $("copy").onclick=async()=>{const v=course.lessons[lessonIndex].scenes[sceneIndex].code;try{await navigator.clipboard.writeText(v);text("copy","تم النسخ")}catch{const t=document.createElement("textarea");t.value=v;document.body.append(t);t.select();document.execCommand("copy");t.remove();text("copy","تم النسخ")}};

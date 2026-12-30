@@ -27,7 +27,7 @@ with sync_playwright() as p:
             assert str(price) in page.locator('#scenarioValue').inner_text(),page.locator('#scenarioValue').inner_text()
         page.locator('#practice summary').click();assert page.locator('#practiceA').is_visible()
         page.click('#stepLine'); assert page.locator('#code .active').count()==1
-        page.click('#openFull');assert page.locator('#fullCode .code-line').count()==len(DATA['lessons'][37]['source'].split('\n'))
+        page.click('#openFull');assert page.locator('#fullCode .code-line').count()==len(DATA['lessons'][37]['source'].splitlines())
         page.click('#closeFull'); page.locator('#tools summary').click()
         with page.expect_download() as info:page.click('#download')
         assert hashlib.sha256(info.value.path().read_bytes()).hexdigest()==DATA['lessons'][37]['sha256']

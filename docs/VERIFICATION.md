@@ -54,10 +54,18 @@ Browser suite requires Playwright and Chromium (set `CHROMIUM_PATH` if using a s
 - 464 scene checks (all 116 scenes × four widths), 244 successful chart decodes; zero browser errors and no horizontal page overflow.
 - Checked search and index navigation, line stepping, hidden practice answer, source view and download hash, and the three observed R market-price scenarios (10, 20, 30). External network requests were blocked during the tests.
 - Visual comparison with the original lab: same navy header and R mark, Arabic type assets, right-side visual and left-side dark source panel, green result console and blue interpretation card; responsive one-column mobile layout. The economic content uses new recorded plots and lesson-specific explanations, rather than copying the old curriculum's graph widgets.
-- Final HTML SHA-256: `71201cd2ed19d82c29150e0acc3afb711c2afea77f5a37ff49e570a37f7a1e4c`.
+- Initial HTML SHA-256: `71201cd2ed19d82c29150e0acc3afb711c2afea77f5a37ff49e570a37f7a1e4c`.
 
 ## VS Code Run Source verification
 
 - 58/58 direct source runs from the project root in new Rterm 4.6.2 sessions on Windows, with warnings treated as errors and no manually set R library. All passed.
 - Actual VS Code Run Source button tested: startup reported project library ready, the official bundled sess 3.8.0 installed in the extension-managed library, R status attached (4.6.2), and lessons 0.1 and 0.8 produced correct output. No user-global R library changes.
 - Reproduce the two-package and dataset startup smoke test: Rscript --vanilla tests/test_project_profile.R.
+
+## Full-file teaching explanation
+
+- 58 complete lesson readings, grouped into 163 pedagogical sections covering all 1,225 source lines (including comments and blank lines). Each contiguous range parses independently in R. Source SHA-256 checks reject stale explanations.
+- Original lab style: source code on the left, lesson-specific interpretation on the right, precise highlighted lines, jump selectors, syntax coloring, and expandable captured R results and plots. Arabic remains RTL; code/math runs are isolated LTR.
+- Final offline browser checks: **116 full-file views**, 326 displayed source sections, 2,450 displayed source lines, 122 decoded charts, zero browser errors. Original suite repeated: **464 scene checks**, 244 chart decodes, zero browser errors on four screen sizes.
+- All 58 original R lesson scripts are unchanged.
+- Final HTML SHA-256: `7673394f1d0f0edb41ef3dfe3f63adea0d18b5a79bb806b0179a503a64f54a2e`.
