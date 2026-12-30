@@ -1,10 +1,10 @@
-# Verification � R for Economics and Econometrics
+# Verification — R for Economics and Econometrics
 
 - 58 independent R scripts were run twice on R 4.5.3 (2026-03-11), Linux: **58 PASS, 0 WARN, 0 FAIL** in both runs.
 - The second run followed source formatting; parsed R expressions were unchanged in all 58 scripts. Scene outputs: 115 of 116 byte-identical across runs; lesson 2.4 prints an R formula environment address which varies by process. The displayed estimates and model-selection results remained unchanged.
 - 116 captured text outputs and 61 R-generated SVG figures. Each source file has a verified hash, including in the offline HTML payload. The strict builder rejects missing/stale execution artifacts.
 - Independent runner checks: process isolation, invalid lesson ID, deliberate failure detection. Prototype numerical checks passed.
-- WDI snapshot contains 156 annual observations (1985�2023) for Canada, Jordan, T�rkiye and Syria; missing observations are represented explicitly. See `data/README.md` for sources, units and licensing.
+- WDI snapshot contains 156 annual observations (1985–2023) for Canada, Jordan, Türkiye and Syria; missing observations are represented explicitly. See `data/README.md` for sources, units and licensing.
 - Tested on Linux R 4.5.3 and Windows R 4.6.2 (2026-10-29 ucrt): Windows 58 PASS, 0 WARN, 0 FAIL, 116 captured text outputs and 61 SVGs. Both runner and prototype tests passed, and the offline HTML passed all 464 scene checks on Windows. No claim is made that every R/package version or OS reproduces byte-identical output.
 
 ## Package versions in the tested environment
@@ -50,8 +50,8 @@ Browser suite requires Playwright and Chromium (set `CHROMIUM_PATH` if using a s
 
 ## Offline browser verification
 
-- Four screen sizes: 390�844, 768�1024, 1366�768 and 1920�1080.
-- 464 scene checks (all 116 scenes � four widths), 244 successful chart decodes; zero browser errors and no horizontal page overflow.
+- Four screen sizes: 390×844, 768×1024, 1366×768 and 1920×1080.
+- 464 scene checks (all 116 scenes × four widths), 244 successful chart decodes; zero browser errors and no horizontal page overflow.
 - Checked search and index navigation, line stepping, hidden practice answer, source view and download hash, and the three observed R market-price scenarios (10, 20, 30). External network requests were blocked during the tests.
 - Visual comparison with the original lab: same navy header and R mark, Arabic type assets, right-side visual and left-side dark source panel, green result console and blue interpretation card; responsive one-column mobile layout. The economic content uses new recorded plots and lesson-specific explanations, rather than copying the old curriculum's graph widgets.
 - Final HTML SHA-256: `71201cd2ed19d82c29150e0acc3afb711c2afea77f5a37ff49e570a37f7a1e4c`.
