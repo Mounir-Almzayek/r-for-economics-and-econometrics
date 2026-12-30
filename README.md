@@ -1,2 +1,13 @@
-# r-for-economics-and-econometrics
-Practical R teaching lab: syntax, linear algebra, statistics, econometrics, forecasting and mathematical economics, with standard R functions and packages.
+# R for Economics and Econometrics | لغة R للاقتصاد
+
+مسار عملي من أساسيات R إلى الاقتصاد الرياضي والاقتصاد القياسي وتحليل المؤشرات والتنبؤ، باستخدام التوابع القياسية والبكجات المناسبة بدلاً من إعادة بناء الخوارزميات.
+
+هذا هو المسار المكمّل لـ[Advanced R from Scratch](https://github.com/Mounir-Almzayek/advanced-r-from-scratch).
+
+**الحالة الآن: تأسيس وتخطيط (58 درساً مخططاً، لم تُنفّذ الدروس بعد).**
+
+- [خريطة المنهج: 58 درساً، 9 أقسام](docs/CURRICULUM.md)
+- [تصميم المستودع والمختبر التفاعلي](docs/DESIGN.md)
+- [خطة التنفيذ والتحقق](docs/plans/2026-12-30-implementation.md)
+
+التنظيم المستهدف مطابق لبساطة الريبو السابق: مجلد مرقم لكل درس وملف `lesson.R`، وملف `R-Teaching-Lab.html` موحد يعمل بلا إنترنت. كل درس يعمل مستقلاً. يبدأ العمل بنموذجين تعليميين للتأكد من جودة النمط قبل تعميمه. لا نماذج أو أرقام تجريبية غير متحققة.
